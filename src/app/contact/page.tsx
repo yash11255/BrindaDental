@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { fullAddress, mapsEmbedSrc, mapsLink, site, whatsappLink } from "@/lib/site";
+import { fullAddress, mapsEmbedSrc, mapsLink, site, whatsappLink, images } from "@/lib/site";
 import { PageHero } from "@/components/ui";
 import EnquiryForm from "@/components/EnquiryForm";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Contact() {
   return (
     <>
-      <PageHero eyebrow="Contact" title="Get in touch" text="Send an enquiry, call, or WhatsApp us — we'll get back to you quickly." />
+      <PageHero eyebrow="Contact" title="Get in *touch*" image={images.reception} text="Send an enquiry, call, or WhatsApp us — we'll get back to you quickly." />
       <section className="section">
         <div className="container-x grid gap-10 lg:grid-cols-2">
           <EnquiryForm />

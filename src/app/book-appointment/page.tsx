@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site, whatsappLink } from "@/lib/site";
+import { site, whatsappLink, images } from "@/lib/site";
 import { PageHero } from "@/components/ui";
 import EnquiryForm from "@/components/EnquiryForm";
 
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Book() {
   return (
     <>
-      <PageHero eyebrow="Book appointment" title="Request an appointment" text="Answer three quick questions — your request opens in WhatsApp, ready to send. Prefer to talk? Call or WhatsApp us." />
+      <PageHero eyebrow="Book appointment" title="Book your *visit*" image={images.clinic} text="Answer three quick questions — your request opens in WhatsApp, ready to send. Prefer to talk? Call or WhatsApp us." />
       <section className="section">
         <div className="container-x grid gap-10 lg:grid-cols-[1.5fr_1fr]">
           <div className="rounded-2xl border border-line p-6 md:p-8"><EnquiryForm showDate /></div>

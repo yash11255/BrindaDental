@@ -28,7 +28,7 @@ function VideoTile({ src, poster, title }: { src: string; poster: string; title:
     <div className="lift group relative block aspect-[9/16] w-[220px] overflow-hidden rounded-[22px] bg-ink sm:w-[240px]"
       onMouseEnter={() => { if (!playing) ref.current?.play(); }} onMouseLeave={() => { if (!playing) ref.current?.pause(); }}>
       <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-b from-ink/30 via-transparent to-ink/85" />
+      <div aria-hidden className="pointer-events-none absolute inset-0 bg-ink/40" />
       <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-clay px-2.5 py-1 text-[11px] font-semibold text-white">● Clinic video</span>
       <button type="button" onClick={toggle} aria-label={!playing ? `Play: ${title}` : !sound ? "Turn sound on" : "Pause"}
         className="absolute left-1/2 top-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-ink shadow-lg transition-transform duration-300 hover:scale-110">
@@ -94,7 +94,7 @@ export default function InstagramReels() {
               <a href={instagram.url} target="_blank" rel="noopener" aria-label={`${v.title} — watch on Instagram`}
                 className="lift group relative block aspect-[9/16] w-[220px] overflow-hidden rounded-[22px] bg-ink sm:w-[240px]">
                 <Image src={v.img.src} alt="" fill sizes="240px" className="object-cover opacity-90 transition-transform duration-700 group-hover:scale-105" />
-                <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-ink/40 via-transparent to-ink/85" />
+                <div aria-hidden className="absolute inset-0 bg-ink/40" />
                 <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-ink/50 px-2.5 py-1 text-[11px] font-medium text-paper backdrop-blur-sm">
                   <InstagramIcon size={12} /> Reel
                 </span>
@@ -124,7 +124,7 @@ export default function InstagramReels() {
         {embeds.map((src, i) => (
           <li key={src} className="relative w-[280px] shrink-0 snap-start overflow-hidden rounded-[22px] bg-white ring-1 ring-line sm:w-[320px]">
             {!loaded[i] && (
-              <div aria-hidden className="absolute inset-0 animate-pulse bg-gradient-to-b from-stone to-sand" />
+              <div aria-hidden className="absolute inset-0 animate-pulse bg-sand" />
             )}
             <iframe
               src={src}

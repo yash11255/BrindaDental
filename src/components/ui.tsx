@@ -1,16 +1,35 @@
 import Image from "next/image";
 import Link from "next/link";
+import SplitText from "@/components/SplitText";
 import { images, serviceHref, site, type Service } from "@/lib/site";
 
-export function PageHero({ eyebrow, title, text }: { eyebrow: string; title: string; text?: string }) {
+export function PageHero({ eyebrow, title, text, image }: { eyebrow: string; title: string; text?: string; image?: { src: string; alt: string } }) {
   return (
-    <section className="border-b border-line">
-      <div className="container-x grid gap-6 pb-12 pt-14 md:grid-cols-12 md:pb-16 md:pt-20">
-        <p className="eyebrow md:col-span-3 md:pt-3">{eyebrow}</p>
-        <div className="md:col-span-8">
-          <h1 className="display text-[2.25rem] leading-[1.08] md:text-[3.5rem]">{title}</h1>
-          {text && <p className="mt-5 max-w-[56ch] text-lg leading-relaxed">{text}</p>}
+    <section className="relative overflow-hidden border-b border-line bg-blush">
+      <div aria-hidden className="pointer-events-none absolute -right-24 -top-20 hidden h-[520px] w-[400px] rounded-b-full border border-gold/20 md:block" />
+      <div className={`container-x relative grid items-center gap-10 py-14 md:py-20 ${image ? "lg:grid-cols-12" : ""}`}>
+        <div className={`split-now ${image ? "lg:col-span-7" : "max-w-4xl"}`}>
+          <nav aria-label="Breadcrumb" className="fade-up text-[13px] text-muted">
+            <Link href="/" className="link-draw">Home</Link> <span aria-hidden className="mx-1.5 text-gold">/</span> {eyebrow}
+          </nav>
+          <p className="fade-up mt-6 flex items-center gap-3 text-[12px] font-medium uppercase tracking-[0.28em] text-gold">
+            <span className="h-px w-10 bg-gold" /> {eyebrow}
+          </p>
+          <h1 className="mt-4 font-serif text-[2.1rem] font-semibold leading-[1.12] tracking-[-0.015em] text-forest md:text-[3.2rem]">
+            <SplitText text={title} />
+          </h1>
+          {text && <p className="fade-up mt-6 max-w-[56ch] text-[18px] font-light leading-[1.7] text-ink-soft [animation-delay:.45s]">{text}</p>}
         </div>
+        {image && (
+          <div className="relative mx-auto hidden w-full max-w-[380px] lg:col-span-5 lg:block">
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full border-[6px] border-white shadow-[0_30px_70px_-30px_rgba(61,15,31,.55)] motion-safe:animate-[arch-in_1.3s_cubic-bezier(.77,0,.18,1)_both]">
+              <Image src={image.src} alt={image.alt} fill priority sizes="380px" className="object-cover" />
+            </div>
+            <span aria-hidden className="absolute -bottom-4 -left-4 grid h-20 w-20 place-items-center rounded-full bg-forest text-[#e9c99a] shadow-xl motion-safe:animate-[float-y_6s_ease-in-out_infinite]">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z" /></svg>
+            </span>
+          </div>
+        )}
       </div>
     </section>
   );
@@ -88,17 +107,20 @@ export function Monogram({ name, className = "" }: { name: string; className?: s
   );
 }
 
-export function CtaBand({ title = "Come in for a conversation first.", text = "A first visit is a talk and a check — no treatment unless you ask for it." }) {
+export function CtaBand({ title = "Come in for a *conversation* first.", text = "A first visit is a talk and a check — no treatment unless you ask for it." }) {
   return (
-    <section className="bg-stone">
-      <div className="container-x grid gap-8 py-16 md:grid-cols-12 md:items-end md:py-20">
+    <section className="relative overflow-hidden bg-wine-dark text-white">
+      <div aria-hidden className="pointer-events-none absolute -left-20 top-1/2 h-[420px] w-[320px] -translate-y-1/2 rounded-t-full border border-gold/25" />
+      <div aria-hidden className="pointer-events-none absolute -right-16 -bottom-40 h-[420px] w-[320px] rounded-t-full border border-gold/20" />
+      <div data-reveal className="container-x relative grid gap-8 py-20 md:grid-cols-12 md:items-center md:py-24">
         <div className="md:col-span-7">
-          <h2 className="h2">{title}</h2>
-          <p className="mt-3 max-w-[48ch] text-lg">{text}</p>
+          <p className="text-[12px] font-medium uppercase tracking-[0.28em] text-[#e9c99a]">Book your visit</p>
+          <h2 className="mt-3 font-serif text-[1.9rem] font-semibold leading-[1.15] tracking-[-0.015em] md:text-[2.6rem]"><SplitText text={title} /></h2>
+          <p className="mt-4 max-w-[48ch] text-[18px] font-light text-white/75">{text}</p>
         </div>
         <div className="flex flex-wrap gap-3 md:col-span-5 md:justify-end">
-          <Link href="/book-appointment" className="btn-primary">Book a visit</Link>
-          <a href={site.phoneHref} className="btn-outline num">Call {site.phone}</a>
+          <Link href="/book-appointment" className="btn sheen bg-white text-forest hover:bg-blush">Book a visit</Link>
+          <a href={site.phoneHref} className="btn num border border-white/40 text-white hover:bg-white/10">Call {site.phone}</a>
         </div>
       </div>
     </section>

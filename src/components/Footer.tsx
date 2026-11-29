@@ -1,10 +1,11 @@
 import Link from "next/link";
 import { legalPages } from "@/components/LegalPage";
+import Logo from "@/components/Logo";
 import { fullAddress, instagram, mapsLink, serviceHref, services, site, whatsappLink } from "@/lib/site";
 
 export default function Footer() {
   return (
-    <footer className="bg-ink text-[15px] text-white/70">
+    <footer className="bg-wine-dark text-[15px] text-white/70">
       {/* Urgent line sits above the grid: the one thing someone in pain needs */}
       <div className="border-b border-white/10">
         <div className="container-x flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
@@ -15,8 +16,8 @@ export default function Footer() {
 
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
-          <p className="font-serif text-3xl tracking-[-0.02em] text-white">Bindra Dental Care</p>
-          <p className="mt-3 max-w-sm">Unhurried dentistry in Sadar Bazar, Ambala Cantt — since {site.since}.</p>
+          <Link href="/" aria-label={`${site.name} — home`}><Logo light /></Link>
+          <p className="mt-5 max-w-sm">Dental care, implants, smile design and cosmetology in Sadar Bazar, Ambala Cantt — since {site.since}.</p>
           <address className="mt-8 not-italic leading-relaxed">{fullAddress}</address>
           <a href={mapsLink} target="_blank" rel="noopener" className="mt-2 inline-block text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Directions</a>
         </div>

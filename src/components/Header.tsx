@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { instagram, nav, serviceHref, services, site, whatsappLink } from "@/lib/site";
 import Icon, { serviceIcon } from "@/components/Icon";
+import Logo from "@/components/Logo";
 
 export default function Header() {
   const [open, setOpen] = useState(false);
@@ -29,7 +30,7 @@ export default function Header() {
   return (
     <>
       {/* ── Top info bar ── */}
-      <div className="hidden bg-ink text-[13px] text-paper/80 md:block">
+      <div className="hidden bg-wine-dark text-[13px] text-paper/80 md:block">
         <div className="container-x flex h-10 items-center justify-between gap-6">
           <div className="flex items-center gap-6">
             <span className="flex items-center gap-1.5"><Icon name="clock" size={15} /> {site.hours}</span>
@@ -45,12 +46,8 @@ export default function Header() {
 
       <header className="sticky top-0 z-40 border-b border-line bg-white/95 shadow-[0_4px_20px_-12px_rgba(22,34,46,0.25)] backdrop-blur-md">
         <div className="container-x flex h-[72px] items-center justify-between gap-6">
-          <Link href="/" className="flex items-center gap-3" aria-label={`${site.name} — home`}>
-            <span className="grid h-11 w-11 place-items-center rounded-xl bg-clay font-serif text-lg font-bold text-white">B</span>
-            <span className="leading-tight">
-              <span className="block font-serif text-[17px] font-bold text-ink">Dr. Bindra</span>
-              <span className="block text-[12px] font-medium uppercase tracking-[0.08em] text-clay">Dental Care Centre</span>
-            </span>
+          <Link href="/" aria-label={`${site.name} — home`}>
+            <Logo />
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:block">
@@ -81,7 +78,7 @@ export default function Header() {
                         </ul>
                         <div className="flex flex-col justify-between bg-ink p-5 text-paper/80">
                           <div>
-                            <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#f2b8ad]">Cosmetology</p>
+                            <p className="text-[12px] font-semibold uppercase tracking-[0.1em] text-[#e9c99a]">Cosmetology</p>
                             <p className="mt-2 font-serif text-lg text-white">Skin & laser care by Dr. Sukhmani</p>
                             <Link href="/cosmetology" className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-white hover:underline">Explore <Icon name="arrow" size={15} /></Link>
                           </div>

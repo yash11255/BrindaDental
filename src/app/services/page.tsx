@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { images } from "@/lib/site";
 import Link from "next/link";
 import { PageHero, CtaBand } from "@/components/ui";
 import ServiceFilter from "@/components/ServiceFilter";
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
 export default function ServicesPage() {
   return (
     <>
-      <PageHero eyebrow="Our services" title="Dental & aesthetic treatments" text="Find the treatment you need — each explained in plain language, with what to expect at every step." />
+      <PageHero eyebrow="Our services" title="Dental & aesthetic *treatments*" image={images.implantRoom} text="Find the treatment you need — each explained in plain language, with what to expect at every step." />
       <section className="section">
         <div className="container-x">
           <ServiceFilter />

@@ -26,7 +26,7 @@ const layout: { key: keyof typeof images; cls: string; pos?: string }[] = [
 export default function Gallery() {
   return (
     <>
-      <PageHero eyebrow="Gallery" title="Inside the clinic" text="Our building, treatment rooms, implant suite, cosmetology wing — and the team you'll meet." />
+      <PageHero eyebrow="Gallery" title="Inside the *clinic*" image={images.building} text="Our building, treatment rooms, implant suite, cosmetology wing — and the team you'll meet." />
       <section className="section">
         <div className="container-x grid gap-4 md:grid-cols-12">
           {layout.map(({ key, cls, pos }) => (

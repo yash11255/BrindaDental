@@ -52,7 +52,7 @@ export default function HeroCarousel() {
   const go = (n: number) => setI((n + slides.length) % slides.length);
 
   return (
-    <section className="relative bg-ink" aria-roledescription="carousel" aria-label="Highlights"
+    <section className="relative bg-wine-dark" aria-roledescription="carousel" aria-label="Highlights"
       onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)} onFocus={() => setPaused(true)} onBlur={() => setPaused(false)}>
       {/* Slides */}
       <div className="absolute inset-0 overflow-hidden">
@@ -61,7 +61,7 @@ export default function HeroCarousel() {
             <Image src={s.img.src} alt="" fill priority={n === 0} sizes="100vw" className={`object-cover transition-transform duration-[7000ms] ease-out ${n === i ? "scale-100" : "scale-110"}`} />
           </div>
         ))}
-        <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-wine-dark via-wine-dark/80 to-wine-dark/20" />
       </div>
 
       <div className="container-x relative grid gap-10 py-12 md:py-16 lg:grid-cols-12 lg:items-center lg:py-20">
@@ -69,7 +69,7 @@ export default function HeroCarousel() {
           {slides.map((s, n) => n === i && (
             <div key={s.title} className="hero-rise">
               <p className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white ring-1 ring-white/20 backdrop-blur">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#4ade80]" /> {s.tag}
+                <span className="h-1.5 w-1.5 rounded-full bg-[#e9c99a]" /> {s.tag}
               </p>
               <h1 className="mt-5 max-w-[16ch] font-serif text-[2.4rem] font-bold leading-[1.1] tracking-[-0.02em] text-white sm:text-5xl lg:text-[3.5rem]">{s.title}</h1>
               <p className="mt-5 max-w-[50ch] text-lg leading-relaxed text-white/80">{s.text}</p>
@@ -86,7 +86,7 @@ export default function HeroCarousel() {
             <div className="flex gap-2">
               {slides.map((s, n) => (
                 <button key={s.title} onClick={() => go(n)} aria-label={`Slide ${n + 1}: ${s.title}`} aria-current={n === i}
-                  className={`h-1.5 rounded-full transition-all duration-500 ${n === i ? "w-10 bg-clay" : "w-4 bg-white/35 hover:bg-white/60"}`} />
+                  className={`h-1.5 rounded-full transition-all duration-500 ${n === i ? "w-10 bg-[#e9c99a]" : "w-4 bg-white/35 hover:bg-white/60"}`} />
               ))}
             </div>
             <button onClick={() => go(i + 1)} aria-label="Next slide" className="grid h-10 w-10 place-items-center rounded-full border border-white/25 text-white hover:bg-white/10"><Icon name="arrow" size={16} /></button>

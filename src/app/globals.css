@@ -6,19 +6,21 @@
    primary action. Forest is the quiet secondary for links and focus.
    See DESIGN.md §1 for roles. */
 @theme {
-  /* Clove-style clean commercial palette, in Bindra's own colours (from the clinic signage) */
+  /* Boutique palette: deep wine + blush, with gold from the clinic's reception logo */
   --color-paper: #ffffff;
-  --color-stone: #f3f7f9;     /* light cool section tint */
-  --color-sand: #e5ecf0;
-  --color-line: #e2e8ec;
-  --color-ink: #16222e;       /* deep navy — headings, dark bands */
-  --color-ink-soft: #3d4a55;
-  --color-muted: #66727c;
-  --color-forest: #1f6f6b;    /* clinical teal — links, icons */
-  --color-forest-tint: #e5f2f1;
-  --color-clay: #c6473a;      /* clinic red — primary CTA */
-  --color-clay-deep: #a83a2f;
-  --color-blush: #fcefed;     /* light red tint */
+  --color-stone: #fbf1f3;     /* blush section tint */
+  --color-sand: #f3dfe4;
+  --color-line: #efdde2;
+  --color-ink: #2b1820;       /* deep wine-black — headings */
+  --color-ink-soft: #4a3a40;
+  --color-muted: #7a6a70;
+  --color-forest: #7b1e3a;    /* wine — links, icons, accents */
+  --color-forest-tint: #f8e6eb;
+  --color-clay: #8e2442;      /* wine — primary CTA */
+  --color-clay-deep: #6e1832;
+  --color-blush: #f9e7ec;
+  --color-gold: #b8925a;
+  --color-wine-dark: #3d0f1f; /* dark bands & footer */
 
   --color-navy: var(--color-ink);
   --color-teal: var(--color-forest);
@@ -28,7 +30,7 @@
   --color-cream: var(--color-stone);
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-display), ui-sans-serif, system-ui, sans-serif; /* headings: Poppins */
+  --font-serif: var(--font-display), ui-sans-serif, system-ui, sans-serif; /* headings: Playfair Display */
 
   --ease-calm: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
@@ -65,13 +67,13 @@ details[open]::details-content { block-size: auto; }
 /* ───────────────────────── Utilities ───────────────────────── */
 @utility container-x { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
 @utility section { @apply py-12 md:py-16; }
-@utility eyebrow { @apply text-[13px] font-semibold uppercase tracking-[0.12em] text-forest; }
+@utility eyebrow { @apply text-[12px] font-medium uppercase tracking-[0.28em] text-gold; }
 @utility display { @apply font-serif font-bold tracking-[-0.02em] text-ink; }
-@utility h2 { @apply font-serif text-[1.6rem] leading-[1.2] font-bold tracking-[-0.01em] text-ink md:text-[2.25rem]; }
+@utility h2 { @apply font-serif text-[1.75rem] leading-[1.2] font-semibold tracking-[-0.015em] text-forest md:text-[2.4rem]; }
 @utility num { font-variant-numeric: tabular-nums; }
-@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-[15px] font-semibold transition-colors duration-200; }
-@utility btn-primary { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-[15px] font-semibold transition-colors duration-200 bg-clay text-white hover:bg-clay-deep; }
-@utility btn-outline { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-6 text-[15px] font-semibold transition-colors duration-200 border border-ink/20 text-ink hover:border-ink/50 hover:bg-white; }
+@utility btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold tracking-[0.01em] transition-colors duration-200; }
+@utility btn-primary { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold tracking-[0.01em] transition-colors duration-200 bg-clay text-white hover:bg-clay-deep; }
+@utility btn-outline { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-7 text-[15px] font-semibold tracking-[0.01em] transition-colors duration-200 border border-ink/20 text-ink hover:border-ink/50 hover:bg-white; }
 @utility link { @apply text-forest underline decoration-forest/30 underline-offset-4 transition-colors hover:decoration-forest; }
 @utility card { @apply rounded-2xl border border-line bg-white shadow-[0_2px_10px_-4px_rgba(22,34,46,0.08)] transition-shadow hover:shadow-[0_16px_36px_-18px_rgba(22,34,46,0.3)]; }
 
@@ -107,4 +109,40 @@ details[open]::details-content { block-size: auto; }
 }
 
 /* Display font defaults to semibold wherever it's used without an explicit weight */
-.font-serif:not([class*="font-bold"]):not([class*="font-medium"]):not([class*="font-normal"]) { font-weight: 600; letter-spacing: -0.01em; }
+.font-serif { letter-spacing: -0.01em; }
+.font-serif:not([class*="font-bold"]):not([class*="font-semibold"]):not([class*="font-normal"]) { font-weight: 500; }
+
+/* ───────── Motion system ───────── */
+body { font-size: 17px; letter-spacing: 0; }
+
+/* Word-by-word heading reveal (SplitText). Plays on load for .split-now, on scroll for [data-reveal] parents */
+.split-word { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0 0.06em 0.1em 0; margin: 0 -0.06em -0.1em 0; }
+.split-word > span { display: inline-block; transform: translateY(105%); transition: transform 0.9s var(--ease-calm); transition-delay: calc(var(--i) * 70ms); }
+.split-now .split-word > span, .is-in .split-word > span, [data-reveal].is-in .split-word > span { transform: none; }
+html:not(.js-reveal) .split-word > span { transform: none; }
+.split-now .split-word > span { animation: word-up 0.9s var(--ease-calm) both; animation-delay: calc(var(--i) * 70ms + 150ms); }
+@keyframes word-up { from { transform: translateY(105%); } to { transform: none; } }
+
+/* Image wipe reveal */
+/* The clip goes on the <img>, not the observed box: a fully clipped box never counts as "intersecting". */
+.js-reveal [data-reveal-img] img { clip-path: inset(0 0 100% 0); transform: scale(1.15); transition: clip-path 1.2s cubic-bezier(.77,0,.18,1), transform 1.6s var(--ease-calm); }
+.js-reveal [data-reveal-img].is-in img { clip-path: inset(0 0 0 0); transform: scale(1); }
+
+/* Links with drawn underline */
+.link-draw { background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size .45s var(--ease-calm); }
+.link-draw:hover { background-size: 100% 1px; }
+
+/* Button sheen */
+.sheen { position: relative; overflow: hidden; isolation: isolate; }
+.sheen::after { content: ""; position: absolute; inset: 0; transform: translateX(-120%) skewX(-20deg); background: linear-gradient(90deg, transparent, rgba(255,255,255,.35), transparent); transition: transform .8s var(--ease-calm); z-index: -1; }
+.sheen:hover::after { transform: translateX(120%) skewX(-20deg); }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes float-y { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+@keyframes arch-in { from { clip-path: inset(100% 0 0 0 round 999px 999px 0 0); } to { clip-path: inset(0 0 0 0 round 999px 999px 0 0); } }
+@keyframes fade-up { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+.fade-up { animation: fade-up 1s var(--ease-calm) both; }
+@media (prefers-reduced-motion: reduce) {
+  .split-word > span { transform: none !important; animation: none !important; }
+  .js-reveal [data-reveal-img] img { clip-path: none; transform: none; }
+}

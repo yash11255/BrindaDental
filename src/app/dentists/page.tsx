@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function Dentists() {
   return (
     <>
-      <PageHero eyebrow="Our dentists" title="The people behind your care" text="Experienced clinicians who personally oversee every treatment plan." />
+      <PageHero eyebrow="Our dentists" title="The people behind your *care*" image={images.drBindra} text="Experienced clinicians who personally oversee every treatment plan." />
       <section className="section">
         <div className="container-x space-y-8">
           <Photo src={images.team.src} label={images.team.alt} priority className="aspect-[16/9] md:aspect-[21/9]" sizes="100vw" position="50% 35%" />

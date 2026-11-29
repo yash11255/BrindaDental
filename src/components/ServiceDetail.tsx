@@ -35,7 +35,7 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
 
       {/* ── HERO ─ 7:5 ── */}
-      <section className={`relative overflow-hidden ${dark ? "bg-ink text-paper/80" : "bg-gradient-to-b from-stone to-paper"}`}>
+      <section className={`relative overflow-hidden ${dark ? "bg-ink text-paper/80" : "bg-blush"}`}>
         {dark && (
           <div aria-hidden className="absolute inset-0 opacity-40">
             <Image src={img.src} alt="" fill sizes="100vw" className="object-cover blur-2xl" />
@@ -171,7 +171,7 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
                   {t.image && (
                     <div className="relative aspect-[16/10] overflow-hidden">
                       <Image src={t.image} alt={t.name} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-700 group-hover:scale-105" style={{ objectPosition: "50% 30%" }} />
-                      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
+                      <div aria-hidden className="absolute inset-0 bg-ink/30" />
                     </div>
                   )}
                   <div className="flex flex-1 flex-col p-7 pt-5">

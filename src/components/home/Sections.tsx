@@ -189,15 +189,15 @@ export function Doctors() {
 /* ── Booking band with map ── */
 export function BookingBand() {
   return (
-    <section className="section bg-ink">
+    <section className="section bg-wine-dark">
       <div className="container-x grid gap-10 lg:grid-cols-12 lg:items-center">
         <div data-reveal className="text-white/80 lg:col-span-7">
-          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#f2b8ad]">Visit us</p>
+          <p className="text-[13px] font-semibold uppercase tracking-[0.12em] text-[#e9c99a]">Visit us</p>
           <h2 className="mt-2 font-serif text-[1.6rem] font-bold leading-tight text-white md:text-[2.25rem]">Book your visit to Dr. Bindra Dental Care Centre</h2>
           <ul className="mt-6 space-y-3 text-[15px]">
-            <li className="flex gap-3"><Icon name="pin" className="mt-0.5 shrink-0 text-[#f2b8ad]" /> {fullAddress}</li>
-            <li className="flex gap-3"><Icon name="clock" className="mt-0.5 shrink-0 text-[#f2b8ad]" /> {site.hours}</li>
-            <li className="flex gap-3"><Icon name="phone" className="mt-0.5 shrink-0 text-[#f2b8ad]" /> <a href={site.phoneHref} className="num hover:text-white">{site.phone}</a></li>
+            <li className="flex gap-3"><Icon name="pin" className="mt-0.5 shrink-0 text-[#e9c99a]" /> {fullAddress}</li>
+            <li className="flex gap-3"><Icon name="clock" className="mt-0.5 shrink-0 text-[#e9c99a]" /> {site.hours}</li>
+            <li className="flex gap-3"><Icon name="phone" className="mt-0.5 shrink-0 text-[#e9c99a]" /> <a href={site.phoneHref} className="num hover:text-white">{site.phone}</a></li>
           </ul>
           <div className="mt-7 overflow-hidden rounded-2xl ring-1 ring-white/15">
             <iframe title="Map showing the clinic location" src={mapsEmbedSrc} loading="lazy" className="h-60 w-full" referrerPolicy="no-referrer-when-downgrade" />

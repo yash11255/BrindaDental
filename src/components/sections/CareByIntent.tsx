@@ -67,7 +67,7 @@ export default function CareByIntent() {
     <section ref={sectionRef} className="section relative overflow-clip" aria-labelledby={`${base}-h`}>
       {/* Background layers — slowest-moving depth */}
       <div className="pointer-events-none absolute inset-0" aria-hidden>
-        <div className="absolute inset-0 bg-gradient-to-b from-paper via-stone/40 to-paper" />
+        <div className="absolute inset-0 bg-paper" />
         <div className="absolute -left-32 top-1/4 h-[380px] w-[380px] rounded-full bg-clay/[0.10] blur-3xl" style={drift(-260)} />
         <div className="absolute -right-24 bottom-0 h-[320px] w-[320px] rounded-full bg-forest/[0.08] blur-3xl" style={drift(200)} />
         {/* oversized outline word drifting sideways */}
@@ -163,7 +163,7 @@ export default function CareByIntent() {
                   />
                 )}
                 {/* gradient scrim + label */}
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-ink/20 to-transparent" aria-hidden />
+                <div className="absolute inset-0 bg-ink/55" aria-hidden />
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 sm:p-6" style={drift(30)}>
                   <div>
                     <p className="eyebrow !text-paper/70 tracking-wider">0{active + 1} — {g.label}</p>

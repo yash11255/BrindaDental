@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { generalFaqs, services } from "@/lib/site";
+import { generalFaqs, services, images } from "@/lib/site";
 import { CtaBand, Faq, PageHero } from "@/components/ui";
 import FirstVisit from "@/components/sections/FirstVisit";
 
@@ -18,7 +18,7 @@ export default function Faqs() {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld) }} />
-      <PageHero eyebrow="Patient resources" title="Frequently asked questions" />
+      <PageHero eyebrow="Patient resources" title="Questions, *answered*" image={images.consultation} />
       <section className="section">
         <div className="container-x max-w-3xl space-y-12">
           <div>

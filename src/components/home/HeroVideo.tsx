@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 
-/** Full-bleed ambient clinic tour video used as the hero background.
- *  Autoplays muted inline, respects prefers-reduced-motion, and exposes an accessible play/pause toggle. */
+/** Clinic tour video for the hero:
+ *  - Mobile (< md): edge-to-edge uncropped 16:9 video at the top of the dark-wine hero, fading smoothly into the copy below.
+ *  - Desktop (md+): full-bleed background filling the exact 16:9 aspect-video hero with zero cropping and zero black bars. */
 export default function HeroVideo({ src, poster, title }: { src: string; poster: string; title: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const [paused, setPaused] = useState(false);
@@ -32,32 +33,44 @@ export default function HeroVideo({ src, poster, title }: { src: string; poster:
   };
 
   return (
-    <>
-      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-        <video
-          ref={ref}
-          src={src}
-          poster={poster}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          onPlay={() => setPaused(false)}
-          onPause={() => setPaused(true)}
-          className="h-full w-full object-cover object-center"
-        />
-        {/* Directional wine cinema scrim: crisp legibility on left/bottom, luminous video breathing on right/top */}
-        <div className="absolute inset-0 bg-gradient-to-t from-wine-dark/95 via-wine-dark/75 to-wine-dark/50 lg:bg-gradient-to-r lg:from-wine-dark/92 lg:via-wine-dark/68 lg:to-wine-dark/25" />
-        <div className="absolute inset-x-0 bottom-0 hidden h-44 bg-gradient-to-t from-wine-dark/90 via-wine-dark/45 to-transparent lg:block" />
-      </div>
+    <div className="relative aspect-video w-full overflow-hidden bg-wine-dark md:absolute md:inset-0 md:aspect-auto md:h-full">
+      <video
+        ref={ref}
+        src={src}
+        poster={poster}
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        aria-label={title}
+        onPlay={() => setPaused(false)}
+        onPause={() => setPaused(true)}
+        className="h-full w-full object-cover object-center md:object-[50%_15%]"
+      />
+
+      {/* Mobile: subtle bottom melt into the deep wine copy canvas so zero text covers the video */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-wine-dark via-wine-dark/35 to-transparent md:hidden"
+      />
+
+      {/* Desktop: directional wine cinema scrim — strong legibility on left, vibrant unclipped video on right */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-wine-dark/88 via-wine-dark/55 to-wine-dark/12 md:block"
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-x-0 bottom-0 hidden h-36 bg-gradient-to-t from-wine-dark/70 via-wine-dark/25 to-transparent md:block"
+      />
 
       <button
         type="button"
         onClick={toggle}
-        aria-label={paused ? `Play background video: ${title}` : `Pause background video: ${title}`}
+        aria-label={paused ? `Play clinic video: ${title}` : `Pause clinic video: ${title}`}
         aria-pressed={paused}
-        className="absolute right-4 top-4 z-20 grid h-10 w-10 place-items-center rounded-full border border-white/25 bg-wine-dark/55 text-white backdrop-blur-sm transition-colors hover:bg-wine-dark/80 sm:right-6 sm:top-6 lg:bottom-7 lg:right-8 lg:top-auto"
+        className="absolute bottom-3 right-3 z-20 grid h-9 w-9 place-items-center rounded-full border border-white/25 bg-wine-dark/65 text-white backdrop-blur-sm transition-colors hover:bg-wine-dark/90 md:bottom-auto md:right-6 md:top-6 md:h-10 md:w-10"
       >
         {paused ? (
           <svg aria-hidden width="15" height="15" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5">
@@ -69,6 +82,6 @@ export default function HeroVideo({ src, poster, title }: { src: string; poster:
           </svg>
         )}
       </button>
-    </>
+    </div>
   );
 }

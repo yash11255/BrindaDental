@@ -173,6 +173,7 @@ export const images = {
 } as const;
 
 export const videos = {
+  hero: { src: "/videos/hero-clinic.mp4", poster: "/videos/hero-clinic-poster.jpg", title: "Tour of Dr. Bindra Dental Care Centre", vertical: false },
   intro: { src: "/videos/brand-intro.mp4", poster: "/videos/brand-intro-poster.jpg", title: "Dr. Bindra Dental Care Centre", vertical: false },
   patient: { src: "/videos/doctor-patient.mp4", poster: "/videos/doctor-patient-poster.jpg", title: "A happy patient after treatment", vertical: true },
 } as const;

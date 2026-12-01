@@ -22,10 +22,10 @@ export default function Logo({ light = false, compact = false }: { light?: boole
     <span className="flex items-center gap-3">
       <LogoMark size={compact ? 34 : 40} light={light} />
       <span className="leading-none">
-        <span className={`block font-serif text-[22px] font-medium tracking-[-0.02em] ${light ? "text-white" : "text-forest"}`}>
+        <span className={`block whitespace-nowrap font-serif text-[21px] font-medium tracking-[-0.02em] sm:text-[22px] ${light ? "text-white" : "text-forest"}`}>
           Dr. Bindra
         </span>
-        <span className={`mt-1.5 flex items-center gap-1.5 text-[10.5px] font-semibold uppercase tracking-[0.22em] ${light ? "text-[#e9c99a]" : "text-gold"}`}>
+        <span className={`mt-1.5 flex items-center gap-1.5 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.2em] sm:text-[10.5px] sm:tracking-[0.22em] ${light ? "text-[#e9c99a]" : "text-gold"}`}>
           Dental Care <span aria-hidden className="h-1 w-1 rotate-45 bg-current" /> Cosmetology
         </span>
       </span>

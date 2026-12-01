@@ -23,7 +23,13 @@ export default function Contact() {
         <div className="container-x grid gap-6 md:grid-cols-3">
           <div><p className="eyebrow">Address</p><p className="mt-2 text-gray-700">{fullAddress}</p><a href={mapsLink} target="_blank" rel="noopener" className="text-sm font-semibold text-teal hover:underline">Get directions →</a></div>
           <div><p className="eyebrow">Hours</p><p className="mt-2 text-gray-700">{site.hours}</p></div>
-          <div><p className="eyebrow">Phone</p><p className="mt-2 text-gray-700">{site.phone}</p></div>
+          <div>
+            <p className="eyebrow">Phone</p>
+            <p className="num mt-2 flex flex-col gap-1 text-gray-700">
+              <a href={site.phoneHref} className="hover:text-forest">{site.phone}</a>
+              <a href={site.altPhoneHref} className="text-sm text-gray-600 hover:text-forest">{site.altPhone} (alt)</a>
+            </p>
+          </div>
         </div>
         <div className="container-x mt-8 grid gap-3 sm:grid-cols-2">
           <a href={whatsappLink()} target="_blank" rel="noopener" className="btn bg-[#25D366] text-white hover:opacity-90">WhatsApp Us</a>

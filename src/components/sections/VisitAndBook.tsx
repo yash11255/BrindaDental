@@ -12,7 +12,13 @@ export default function VisitAndBook() {
           <address className="mt-6 not-italic leading-relaxed">{fullAddress}</address>
           <dl className="num mt-8 grid grid-cols-2 gap-6 border-t border-line pt-6 text-[15px]">
             <div><dt className="text-xs text-muted">Hours</dt><dd className="mt-1 text-ink">{site.hours}</dd></div>
-            <div><dt className="text-xs text-muted">Phone</dt><dd className="mt-1"><a href={site.phoneHref} className="text-ink hover:text-forest">{site.phone}</a></dd></div>
+            <div>
+              <dt className="text-xs text-muted">Phone</dt>
+              <dd className="mt-1 flex flex-col gap-0.5">
+                <a href={site.phoneHref} className="text-ink hover:text-forest">{site.phone}</a>
+                <a href={site.altPhoneHref} className="text-sm text-muted hover:text-forest">{site.altPhone}</a>
+              </dd>
+            </div>
           </dl>
           <div className="mt-8 overflow-hidden rounded-[20px] border border-line">
             <iframe title="Map showing the clinic location" src={mapsEmbedSrc} loading="lazy" className="h-64 w-full grayscale-[60%]" referrerPolicy="no-referrer-when-downgrade" />

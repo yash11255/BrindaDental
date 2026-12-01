@@ -8,10 +8,12 @@ export const site = {
   rating: 4.8,
   reviewCount: 265,
   since: 2015,
-  phone: "+91 00000 00000", // TODO: real clinic phone from GMB
-  phoneDisplay: "+91 00000 00000", // TODO: formatted for display
-  phoneHref: "tel:+910000000000",
-  whatsapp: "910000000000", // TODO: WhatsApp number, digits only with country code
+  phone: "+91 94667 95979",
+  phoneDisplay: "+91 94667 95979",
+  phoneHref: "tel:+919466795979",
+  altPhone: "+91 74047 95979",
+  altPhoneHref: "tel:+917404795979",
+  whatsapp: "919466795979",
   email: "info@bindradentalcare.com", // TODO
   address: {
     street: "Parkash Sweets Chowk, Ram Bagh Road, Housing Board Colony, Sadar Bazar",

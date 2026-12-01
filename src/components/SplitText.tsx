@@ -3,7 +3,15 @@ import { Fragment } from "react";
 /** Splits a heading into words that slide up one after another.
  *  Wrap italic accents in *asterisks*: "Your *smile*, our craft". Plays when a [data-reveal] ancestor enters view,
  *  or immediately when an ancestor has the `split-now` class. Screen readers get the plain sentence. */
-export default function SplitText({ text, start = 0 }: { text: string; start?: number }) {
+export default function SplitText({
+  text,
+  start = 0,
+  accentClassName = "text-gold",
+}: {
+  text: string;
+  start?: number;
+  accentClassName?: string;
+}) {
   const words = text.split(" ");
   return (
     <>
@@ -25,7 +33,7 @@ export default function SplitText({ text, start = 0 }: { text: string; start?: n
           return (
             <Fragment key={i}>
               <span className="split-word">
-                <span style={{ ["--i" as string]: i + start }} className={italic ? "text-gold" : undefined}>{clean}</span>
+                <span style={{ ["--i" as string]: i + start }} className={italic ? accentClassName : undefined}>{clean}</span>
               </span>
               {i < words.length - 1 && " "}
             </Fragment>

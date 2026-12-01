@@ -10,7 +10,11 @@ export default function Footer() {
       <div className="border-b border-white/10">
         <div className="container-x flex flex-col gap-2 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-white">In pain right now? <span className="text-white/60">Call before noon for a same-day slot.</span></p>
-          <a href={site.phoneHref} className="num text-lg text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">{site.phone}</a>
+          <div className="num flex flex-wrap items-center gap-x-4 gap-y-1">
+            <a href={site.phoneHref} className="text-lg text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">{site.phone}</a>
+            <span aria-hidden className="text-white/35">·</span>
+            <a href={site.altPhoneHref} className="text-base text-white/75 underline decoration-white/25 underline-offset-4 hover:text-white hover:decoration-white">{site.altPhone}</a>
+          </div>
         </div>
       </div>
 

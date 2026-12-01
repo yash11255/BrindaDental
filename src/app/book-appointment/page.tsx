@@ -17,9 +17,18 @@ export default function Book() {
         <div className="container-x grid gap-10 lg:grid-cols-[1.5fr_1fr]">
           <div className="rounded-2xl border border-line p-6 md:p-8"><EnquiryForm showDate /></div>
           <aside className="space-y-4">
-            <a href={site.phoneHref} className="card flex items-center gap-4 p-5">
-              <span className="text-2xl">📞</span><span><span className="block font-bold text-navy">Call the clinic</span><span className="text-sm text-gray-600">{site.phone}</span></span>
-            </a>
+            <div className="card p-5">
+              <a href={site.phoneHref} className="flex items-center gap-4">
+                <span className="text-2xl">📞</span>
+                <span>
+                  <span className="block font-bold text-navy">Call the clinic</span>
+                  <span className="num text-sm text-gray-600">{site.phone}</span>
+                </span>
+              </a>
+              <p className="num mt-2 pl-10 text-xs text-gray-500">
+                Alternate: <a href={site.altPhoneHref} className="underline hover:text-forest">{site.altPhone}</a>
+              </p>
+            </div>
             <a href={whatsappLink()} target="_blank" rel="noopener" className="card flex items-center gap-4 p-5">
               <span className="text-2xl">💬</span><span><span className="block font-bold text-navy">WhatsApp us</span><span className="text-sm text-gray-600">Quick replies during clinic hours</span></span>
             </a>

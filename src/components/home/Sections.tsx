@@ -197,7 +197,14 @@ export function BookingBand() {
           <ul className="mt-6 space-y-3 text-[15px]">
             <li className="flex gap-3"><Icon name="pin" className="mt-0.5 shrink-0 text-[#e9c99a]" /> {fullAddress}</li>
             <li className="flex gap-3"><Icon name="clock" className="mt-0.5 shrink-0 text-[#e9c99a]" /> {site.hours}</li>
-            <li className="flex gap-3"><Icon name="phone" className="mt-0.5 shrink-0 text-[#e9c99a]" /> <a href={site.phoneHref} className="num hover:text-white">{site.phone}</a></li>
+            <li className="flex gap-3">
+              <Icon name="phone" className="mt-0.5 shrink-0 text-[#e9c99a]" />
+              <span className="num flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                <a href={site.phoneHref} className="hover:text-white">{site.phone}</a>
+                <span aria-hidden className="text-white/40">·</span>
+                <a href={site.altPhoneHref} className="hover:text-white">{site.altPhone}</a>
+              </span>
+            </li>
           </ul>
           <div className="mt-7 overflow-hidden rounded-2xl ring-1 ring-white/15">
             <iframe title="Map showing the clinic location" src={mapsEmbedSrc} loading="lazy" className="h-60 w-full" referrerPolicy="no-referrer-when-downgrade" />

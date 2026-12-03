@@ -4,7 +4,7 @@ export const site = {
   name: "Dr. Bindra Dental Care Centre",
   shortName: "Bindra Dental",
   tagline: "Centre for Dental Excellence since 2015",
-  url: "https://bindradentalcare.com", // TODO: confirm domain
+  url: "https://bindradentalandcosmetology.in",
   rating: 4.8,
   reviewCount: 265,
   since: 2015,
@@ -39,6 +39,7 @@ export const nav = [
   { href: "/cosmetology", label: "Cosmetology" },
   { href: "/dentists", label: "Our Doctors" },
   { href: "/about", label: "Why Bindra" },
+  { href: "/blog", label: "Blog" },
   { href: "/gallery", label: "Gallery" },
   { href: "/contact", label: "Contact" },
 ];
@@ -163,8 +164,12 @@ export const images = {
   implantSign: { src: c("implantologist-sign"), alt: "Implantologist Dr. Bindra sign in the treatment room" },
   facial: { src: c("cosmetology-room"), alt: "Cosmetology treatment room with aesthetic bed and ring light" },
   cosmetologyBed: { src: c("cosmetology-bed"), alt: "Aesthetic treatment bed in the cosmetology wing" },
-  reception: { src: c("reception"), alt: "Reception with the clinic logo and product shelves" },
-  consultation: { src: c("consultation"), alt: "Consultation desk at the clinic" },
+  cosmetologyTeam: { src: c("cosmetology-team"), alt: "Dr. Sukhmani and the clinical team in the cosmetology wing" },
+  drSukhmaniMediFacial: { src: c("dr-sukhmani-medifacial"), alt: "Dr. Sukhmani presenting Exoluxe Exosome MediFacial and Etrelume Mesofacial treatments" },
+  frontReception: { src: c("front-reception"), alt: "Main reception desk at Dr. Bindra Dental Care Centre with backlit gold logo" },
+  reception: { src: c("reception"), alt: "Cosmetology consultation corner with the clinic logo and skincare shelves" },
+  consultation: { src: c("consultation"), alt: "Dr. Sukhmani at the consultation desk" },
+  implantModels: { src: c("implant-models"), alt: "3D-printed full-arch dental implant models prepared for treatment planning" },
   // explanatory stock
   checkup: { src: "/images/checkup.jpg", alt: "A dentist gently examining a young boy's teeth" },
   smile: { src: "/images/smile.jpg", alt: "A woman with a natural, confident smile" },
@@ -178,6 +183,8 @@ export const videos = {
   hero: { src: "/videos/hero-clinic.mp4", poster: "/videos/hero-clinic-poster.jpg", title: "Tour of Dr. Bindra Dental Care Centre", vertical: false },
   intro: { src: "/videos/brand-intro.mp4", poster: "/videos/brand-intro-poster.jpg", title: "Dr. Bindra Dental Care Centre", vertical: false },
   patient: { src: "/videos/doctor-patient.mp4", poster: "/videos/doctor-patient-poster.jpg", title: "A happy patient after treatment", vertical: true },
+  scan3d: { src: "/videos/3d-intraoral-scan.mp4", poster: "/videos/3d-intraoral-scan-poster.jpg", title: "3D digital intraoral scanning", vertical: true },
+  implantModels: { src: "/videos/implant-models.mp4", poster: "/videos/implant-models-poster.jpg", title: "3D-printed implant arch models", vertical: false },
 } as const;
 
 export const serviceImage: Record<string, keyof typeof images> = Object.fromEntries(services.map((s) => [s.slug, s.image]));
@@ -189,7 +196,6 @@ export const imageCredits = [
   { file: "treatments/whitening-shade-guide.jpg", author: "Shaimaa Abdellatif", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Shade_guide.jpg" },
   { file: "treatments/clear-aligner.jpg", author: "Smikey Io", license: "CC BY-SA 3.0", url: "https://commons.wikimedia.org/wiki/File:Invisalign_aligner.jpg" },
   { file: "treatments/laser-hair-reduction.jpg", author: "Amaregenmed (Alice Pien, MD)", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Laser-hair-removal-face-ama-regenerative-medicine.jpg" },
-  { file: "treatments/medi-facial.jpg", author: "Keyfwellness", license: "CC0", url: "https://commons.wikimedia.org/wiki/File:SPA_SKIN_CARE.jpg" },
   { file: "treatments/acne-scar.jpg", author: "NewAgeAesthetics", license: "CC BY-SA 4.0", url: "https://commons.wikimedia.org/wiki/File:Microdermabrasion_cosmetic_procedure.jpg" },
   { file: "treatments/chemical-peel.jpg", author: "Shixart1985", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Woman_applying_serum_on_her_face_closeup.jpg" },
   { file: "treatments/pigmentation.jpg", author: "Shixart1985", license: "CC BY 2.0", url: "https://commons.wikimedia.org/wiki/File:Woman_applies_skin_cream_at_home_closeup.jpg" },

@@ -453,7 +453,7 @@ export const services: Service[] = [
     subTreatments: [
       { name: "Laser hair reduction", text: "Long-term reduction of unwanted hair on face and body.", duration: "15–60 min · 6–8 sessions", image: "/images/treatments/laser-hair-reduction.jpg" },
       { name: "Chemical peels", text: "Controlled exfoliation for pigmentation, acne and dullness.", duration: "30 min · 4–6 sessions", image: "/images/treatments/chemical-peel.jpg" },
-      { name: "HydraFacial & medi-facials", text: "Deep cleansing, extraction and hydration with no downtime.", duration: "45–60 min", image: "/images/treatments/medi-facial.jpg" },
+      { name: "HydraFacial & medi-facials", text: "Deep cleansing, hydration, Exosome MediFacials and Mesofacials with no downtime.", duration: "45–60 min", image: "/images/clinic/dr-sukhmani-medifacial.jpg" },
       { name: "Acne & scar treatment", text: "Combined medical and procedure-based plans for active acne and scarring.", duration: "Plan-based", image: "/images/treatments/acne-scar.jpg" },
       { name: "Pigmentation & tan removal", text: "Targeted treatments for melasma, sun spots and uneven tone.", duration: "Plan-based", image: "/images/treatments/pigmentation.jpg" },
       { name: "Anti-ageing care", text: "Treatments to soften fine lines and improve skin texture.", duration: "Consultation first", image: "/images/treatments/anti-ageing.jpg" },

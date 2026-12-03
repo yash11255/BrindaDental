@@ -1,9 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
-import { dentists, images, serviceHref, services, site, whatsappLink, type Service } from "@/lib/site";
+import { dentists, images, serviceHref, services, site, videos, whatsappLink, type Service } from "@/lib/site";
 import { Faq, Photo } from "@/components/ui";
 import EnquiryForm, { WhatsAppIcon } from "@/components/EnquiryForm";
 import Icon from "@/components/Icon";
+import VideoFrame from "@/components/VideoFrame";
 
 /** Full internal page for one treatment. `aesthetics` switches to the darker cosmetology identity. */
 export default function ServiceDetail({ s, aesthetics = false }: { s: Service; aesthetics?: boolean }) {
@@ -239,6 +240,39 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
               <div className="grid gap-4 md:col-span-5">
                 <Photo src={images.cosmetologyBed.src} label={images.cosmetologyBed.alt} className="aspect-[16/10]" sizes="(min-width: 768px) 40vw, 100vw" />
                 <Photo src={images.reception.src} label={images.reception.alt} className="aspect-[16/10]" sizes="(min-width: 768px) 40vw, 100vw" />
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ── IMPLANTS: 3D digital scanning & lab models showcase ── */}
+      {s.slug === "dental-implants" && (
+        <section className="section border-t border-line bg-white">
+          <div className="container-x">
+            <div data-reveal className="max-w-2xl">
+              <p className="eyebrow">Digital implantology</p>
+              <h2 className="h2 mt-2">3D intraoral scanning &amp; custom-printed models.</h2>
+              <p className="mt-3 text-[16.5px] leading-relaxed text-ink-soft">
+                Instead of messy putty impressions, we scan digitally in-chair and preview full-arch restorations on 3D-printed models before placement.
+              </p>
+            </div>
+            <div className="mt-9 grid gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-8">
+                <VideoFrame
+                  src={videos.implantModels.src}
+                  poster={videos.implantModels.poster}
+                  title="3D-printed implant arch models"
+                  className="aspect-video rounded-2xl shadow-[0_24px_50px_-28px_rgba(61,15,31,0.45)]"
+                />
+              </div>
+              <div className="lg:col-span-4">
+                <VideoFrame
+                  src={videos.scan3d.src}
+                  poster={videos.scan3d.poster}
+                  title="3D digital intraoral scan"
+                  className="mx-auto aspect-[4/5] max-w-sm rounded-2xl shadow-[0_24px_50px_-28px_rgba(61,15,31,0.45)] lg:h-full lg:max-w-none"
+                />
               </div>
             </div>
           </div>

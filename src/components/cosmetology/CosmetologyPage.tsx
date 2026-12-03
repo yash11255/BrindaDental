@@ -6,7 +6,6 @@ import Icon from "@/components/Icon";
 import VideoFrame from "@/components/VideoFrame";
 import { Faq } from "@/components/ui";
 import EnquiryForm, { WhatsAppIcon } from "@/components/EnquiryForm";
-import GoogleReviews from "@/components/GoogleReviews";
 import { Title } from "@/components/home/Luxe";
 
 const ICONS = ["sparkle", "face", "heart", "shield", "star", "award"];
@@ -148,8 +147,8 @@ export default function CosmetologyPage() {
         <div className="container-x grid items-center gap-12 lg:grid-cols-12">
           <div data-reveal className="relative mx-auto w-full max-w-sm lg:col-span-5">
             <div aria-hidden className="absolute -bottom-4 -left-4 h-full w-full rounded-t-full border border-gold/60" />
-            <div data-reveal-img className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-white shadow-2xl">
-              <Image src="/images/clinic/dr-sukhmani.jpg" alt="Dr. Sukhmani" fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover object-top" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-white shadow-2xl">
+              <Image src="/images/clinic/dr-sukhmani.jpg" alt="Dr. Sukhmani in the cosmetology wing" fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover object-[50%_20%]" />
             </div>
           </div>
           <div data-reveal className="lg:col-span-7">
@@ -216,16 +215,14 @@ export default function CosmetologyPage() {
               <Image src={images.facial.src} alt={images.facial.alt} fill sizes="(min-width: 768px) 58vw, 100vw" className="object-cover" />
             </div>
             <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] md:col-span-5">
-              <Image src={images.consultation.src} alt="Dr. Sukhmani at the consultation desk" fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+              <Image src={images.cosmetologyTeam.src} alt={images.cosmetologyTeam.alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[50%_25%]" />
             </div>
             <div className="relative aspect-[16/10] overflow-hidden rounded-[22px] md:col-span-5">
-              <Image src={images.reception.src} alt={images.reception.alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover" />
+              <Image src={images.consultation.src} alt={images.consultation.alt} fill sizes="(min-width: 768px) 40vw, 100vw" className="object-cover object-[50%_25%]" />
             </div>
           </div>
         </div>
       </section>
-
-      <GoogleReviews />
 
       {/* ── FAQ + booking ── */}
       <section className="section bg-blush">

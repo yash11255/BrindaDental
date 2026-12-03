@@ -36,7 +36,7 @@ export default function Footer() {
         <div className="md:col-span-2">
           <p className="mb-4 text-xs uppercase tracking-[0.16em] text-white/45">Clinic</p>
           <ul className="space-y-2.5">
-            {[["Care team", "/dentists"], ["First visit", "/faqs"], ["About", "/about"], ["Gallery", "/gallery"], ["Reviews", "/testimonials"]].map(([l, h]) => (
+            {[["Care team", "/dentists"], ["Blog", "/blog"], ["First visit", "/faqs"], ["About", "/about"], ["Gallery", "/gallery"]].map(([l, h]) => (
               <li key={h}><Link href={h} className="hover:text-white">{l}</Link></li>
             ))}
           </ul>

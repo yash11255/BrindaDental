@@ -10,16 +10,18 @@ export const metadata: Metadata = {
 
 const layout: { key: keyof typeof images; cls: string; pos?: string }[] = [
   { key: "building", cls: "md:col-span-7 aspect-[4/3]", pos: "50% 30%" },
-  { key: "team", cls: "md:col-span-5 aspect-[4/3] md:aspect-auto md:h-full" },
+  { key: "frontReception", cls: "md:col-span-5 aspect-[4/3] md:aspect-auto md:h-full" },
   { key: "clinic", cls: "md:col-span-4 aspect-[4/3]" },
   { key: "implantRoom", cls: "md:col-span-4 aspect-[4/3]" },
   { key: "facial", cls: "md:col-span-4 aspect-[4/3]" },
+  { key: "drSukhmaniMediFacial", cls: "md:col-span-5 aspect-[4/3]", pos: "50% 20%" },
+  { key: "cosmetologyTeam", cls: "md:col-span-7 aspect-[4/3]", pos: "50% 25%" },
   { key: "drBindra", cls: "md:col-span-6 aspect-[16/9]" },
-  { key: "implantSign", cls: "md:col-span-6 aspect-[16/9]" },
+  { key: "implantModels", cls: "md:col-span-6 aspect-[16/9]" },
   { key: "chair", cls: "md:col-span-4 aspect-[4/3]" },
   { key: "cosmetologyBed", cls: "md:col-span-4 aspect-[4/3]" },
-  { key: "reception", cls: "md:col-span-4 aspect-[4/3]" },
-  { key: "implantRoom2", cls: "md:col-span-5 aspect-[4/3]" },
+  { key: "implantSign", cls: "md:col-span-4 aspect-[4/3]" },
+  { key: "team", cls: "md:col-span-5 aspect-[4/3] md:aspect-auto md:h-full" },
   { key: "building2", cls: "md:col-span-7 aspect-[4/3] md:aspect-auto md:h-full", pos: "50% 30%" },
 ];
 

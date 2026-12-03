@@ -9,9 +9,6 @@ export const metadata: Metadata = {
   openGraph: { images: ["/images/clinic/cosmetology-room.jpg"] },
 };
 
-// Re-render daily so Google review dates stay current.
-export const revalidate = 86400;
-
 export default function Page() {
   return <CosmetologyPage />;
 }

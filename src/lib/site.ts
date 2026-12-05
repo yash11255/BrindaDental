@@ -53,12 +53,20 @@ export const dentists = [
     photo: "/images/clinic/dr-bindra-portrait.jpg" as string | undefined,
     role: "Founder · Dental Implants & Smile Designing",
     bio: "Leads the practice and personally oversees every treatment plan, from consultation through aftercare.",
+    instagram: {
+      handle: "implantologist_drbindra",
+      url: "https://www.instagram.com/implantologist_drbindra",
+    },
   },
   {
     name: "Dr. Sukhmani",
     photo: "/images/clinic/dr-sukhmani-portrait.jpg" as string | undefined,
     role: "Cosmetologist · Facial Aesthetics & Lasers",
     bio: "Heads the Centre for Facial Aesthetics & Lasers.",
+    instagram: {
+      handle: "dr.cosmetologist_sukhmani",
+      url: "https://www.instagram.com/dr.cosmetologist_sukhmani",
+    },
   },
 ];
 
@@ -224,14 +232,19 @@ export const bookingWhatsappLink = (d: BookingDetails) =>
   );
 
 // ── Instagram ──
-// Paste reel/post links from https://www.instagram.com/bindra_dental_care_centre/ below
+// Paste reel/post links from https://www.instagram.com/implantologist_drbindra below
 // (open a reel → ⋯ → "Copy link"). They're shown via Instagram's official embed — nothing is re-hosted.
 export const instagram = {
-  handle: "bindra_dental_care_centre",
-  url: "https://www.instagram.com/bindra_dental_care_centre/",
+  handle: "implantologist_drbindra",
+  url: "https://www.instagram.com/implantologist_drbindra",
   reels: [
     // "https://www.instagram.com/reel/XXXXXXXXXXX/",
   ] as string[],
+};
+
+export const cosmetologyInstagram = {
+  handle: "dr.cosmetologist_sukhmani",
+  url: "https://www.instagram.com/dr.cosmetologist_sukhmani",
 };
 
 /** Turns any reel/post URL into its embed URL; returns null for anything that isn't an Instagram post. */

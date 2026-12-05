@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { dentists, images, site } from "@/lib/site";
 import { CtaBand, Monogram, Photo, RatingBadge } from "@/components/ui";
+import { InstagramIcon } from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "About Us — Dental Clinic in Ambala",
@@ -56,6 +57,16 @@ export default function About() {
                 <div className="p-5">
                   <p className="font-bold text-navy">{d.name}</p>
                   <p className="text-sm text-gray-600">{d.role}</p>
+                  {d.instagram && (
+                    <a
+                      href={d.instagram.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-forest hover:underline"
+                    >
+                      <InstagramIcon size={15} /> @{d.instagram.handle}
+                    </a>
+                  )}
                 </div>
               </div>
             ))}

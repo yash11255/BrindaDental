@@ -6,7 +6,7 @@ import Footer from "@/components/Footer";
 import MobileBookBar from "@/components/MobileBookBar";
 import ChatAssistant from "@/components/ChatAssistant";
 import Reveal from "@/components/Reveal";
-import { site } from "@/lib/site";
+import { cosmetologyInstagram, instagram, site } from "@/lib/site";
 
 const inter = Karla({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-inter" });
 const display = Montserrat({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-display" });
@@ -37,6 +37,7 @@ const jsonLd = {
     addressCountry: site.address.country,
   },
   aggregateRating: { "@type": "AggregateRating", ratingValue: site.rating, reviewCount: site.reviewCount },
+  sameAs: [instagram.url, cosmetologyInstagram.url],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

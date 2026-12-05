@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { instagram, nav, serviceHref, services, site, whatsappLink } from "@/lib/site";
-import Icon, { serviceIcon } from "@/components/Icon";
+import { cosmetologyInstagram, instagram, nav, serviceHref, services, site, whatsappLink } from "@/lib/site";
+import Icon, { InstagramIcon, serviceIcon } from "@/components/Icon";
 import Logo from "@/components/Logo";
 
 export default function Header() {
@@ -59,8 +59,16 @@ export default function Header() {
           </div>
           <div className="flex items-center gap-5">
             <span className="flex items-center gap-1.5"><span className="text-amber-400">★</span> {site.rating} · {site.reviewCount} Google reviews</span>
-            <a href={whatsappLink()} target="_blank" rel="noopener" className="hover:text-paper">WhatsApp</a>
-            <a href={instagram.url} target="_blank" rel="noopener" className="hover:text-paper">Instagram</a>
+            <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-paper">WhatsApp</a>
+            <a
+              href={pathname.startsWith("/cosmetology") ? cosmetologyInstagram.url : instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={pathname.startsWith("/cosmetology") ? `Instagram (@${cosmetologyInstagram.handle})` : `Instagram (@${instagram.handle})`}
+              className="hover:text-paper"
+            >
+              Instagram
+            </a>
           </div>
         </div>
       </div>
@@ -220,8 +228,17 @@ export default function Header() {
                 <a href={site.phoneHref} className="btn-outline num w-full !rounded-xl px-4 text-[14px]">
                   <Icon name="phone" size={16} /> Call clinic
                 </a>
-                <a href={whatsappLink()} target="_blank" rel="noopener" className="btn-outline w-full !rounded-xl px-4 text-[14px]">
+                <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="btn-outline w-full !rounded-xl px-4 text-[14px]">
                   WhatsApp
+                </a>
+              </div>
+              <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 pt-2 text-[13px] font-medium text-forest">
+                <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
+                  <InstagramIcon size={14} /> Dental Instagram
+                </a>
+                <span aria-hidden className="text-line">·</span>
+                <a href={cosmetologyInstagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:underline">
+                  <InstagramIcon size={14} /> Cosmetology Instagram
                 </a>
               </div>
             </div>

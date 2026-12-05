@@ -2,15 +2,8 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { images, instagram, instagramEmbed, videos } from "@/lib/site";
-
-function InstagramIcon({ size = 18 }: { size?: number }) {
-  return (
-    <svg aria-hidden width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-      <rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
-    </svg>
-  );
-}
+import { cosmetologyInstagram, images, instagram, instagramEmbed, videos } from "@/lib/site";
+import { InstagramIcon } from "@/components/Icon";
 
 /** Clinic video in a phone-shaped card. Muted preview plays on hover/when tapped; tap again for sound. */
 function VideoTile({ src, poster, title }: { src: string; poster: string; title: string }) {
@@ -64,30 +57,38 @@ export default function InstagramReels() {
   const header = (
     <div className="flex flex-wrap items-end justify-between gap-4">
       <div>
-        <p className="eyebrow flex items-center gap-2"><InstagramIcon size={14} /> @{instagram.handle}</p>
+        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-medium tracking-[0.12em] text-gold">
+          <InstagramIcon size={14} className="shrink-0" />
+          <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="hover:underline">@{instagram.handle}</a>
+          <span aria-hidden className="text-gold/50">·</span>
+          <a href={cosmetologyInstagram.url} target="_blank" rel="noopener noreferrer" className="hover:underline">@{cosmetologyInstagram.handle}</a>
+        </p>
         <h2 className="h2 mt-3">See the clinic in motion.</h2>
       </div>
-      <div className="flex items-center gap-2">
+      <div className="flex flex-wrap items-center gap-2.5">
         {embeds.length > 2 && (
           <>
             <button onClick={() => scroll(-1)} aria-label="Previous reels" className="hidden h-11 w-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink/50 hover:bg-white md:grid">←</button>
             <button onClick={() => scroll(1)} aria-label="Next reels" className="hidden h-11 w-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink/50 hover:bg-white md:grid">→</button>
           </>
         )}
-        <a href={instagram.url} target="_blank" rel="noopener" className="btn-outline">
-          <InstagramIcon /> Follow on Instagram
+        <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="btn-outline !px-5 text-[14px]">
+          <InstagramIcon size={16} /> Dental Instagram
+        </a>
+        <a href={cosmetologyInstagram.url} target="_blank" rel="noopener noreferrer" className="btn-outline !px-5 text-[14px]">
+          <InstagramIcon size={16} /> Cosmetology Instagram
         </a>
       </div>
     </div>
   );
 
   if (!embeds.length) {
-    // Preview tiles until real reel links are added in site.ts — each opens the Instagram profile.
+    // Preview tiles until real reel links are added in site.ts — each opens the matching Instagram profile.
     const previews = [
-      { img: images.implantRoom, title: "Our implant suite" },
-      { img: images.facial, title: "The cosmetology wing" },
-      { img: images.teamWide, title: "Meet the team" },
-      { img: images.reception, title: "Welcome to the clinic" },
+      { img: images.implantRoom, title: "Our implant suite", url: instagram.url },
+      { img: images.facial, title: "The cosmetology wing", url: cosmetologyInstagram.url },
+      { img: images.teamWide, title: "Meet the team", url: instagram.url },
+      { img: images.reception, title: "Welcome to the clinic", url: instagram.url },
     ];
     return (
       <section className="bg-paper py-12 md:py-14" aria-label="Instagram">
@@ -101,9 +102,9 @@ export default function InstagramReels() {
             {previews.map((v) => (
               <li key={v.title} className="shrink-0 snap-start xl:min-w-0">
                 <a
-                  href={instagram.url}
+                  href={v.url}
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                   aria-label={`${v.title} — watch on Instagram`}
                   className="lift group relative block aspect-[9/16] w-[215px] overflow-hidden rounded-[22px] bg-ink sm:w-[232px] xl:w-full"
                 >

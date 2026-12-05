@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { legalPages } from "@/components/LegalPage";
 import Logo from "@/components/Logo";
-import { fullAddress, instagram, mapsLink, serviceHref, services, site, whatsappLink } from "@/lib/site";
+import { InstagramIcon } from "@/components/Icon";
+import { cosmetologyInstagram, fullAddress, instagram, mapsLink, serviceHref, services, site, whatsappLink } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -45,8 +46,36 @@ export default function Footer() {
           <p className="mb-4 text-xs uppercase tracking-[0.16em] text-white/45">Hours</p>
           <p className="num">{site.hours}</p>
           <p className="mt-1">Sunday closed</p>
-          <a href={whatsappLink()} target="_blank" rel="noopener" className="mt-4 inline-block hover:text-white">WhatsApp →</a>
-          <a href={instagram.url} target="_blank" rel="noopener" className="mt-2 block hover:text-white">Instagram →</a>
+          <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block hover:text-white">WhatsApp →</a>
+          <p className="mb-2 mt-5 text-xs uppercase tracking-[0.16em] text-white/45">Instagram</p>
+          <ul className="space-y-2 text-[14px]">
+            <li>
+              <a
+                href={instagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`@${instagram.handle}`}
+                aria-label={`Follow Dr. Bindra Dental on Instagram (@${instagram.handle})`}
+                className="inline-flex items-center gap-1.5 hover:text-white"
+              >
+                <InstagramIcon size={14} className="shrink-0 text-white/60" />
+                <span>Dental →</span>
+              </a>
+            </li>
+            <li>
+              <a
+                href={cosmetologyInstagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                title={`@${cosmetologyInstagram.handle}`}
+                aria-label={`Follow Dr. Sukhmani Cosmetology on Instagram (@${cosmetologyInstagram.handle})`}
+                className="inline-flex items-center gap-1.5 hover:text-white"
+              >
+                <InstagramIcon size={14} className="shrink-0 text-white/60" />
+                <span>Cosmetology →</span>
+              </a>
+            </li>
+          </ul>
         </div>
       </div>
 

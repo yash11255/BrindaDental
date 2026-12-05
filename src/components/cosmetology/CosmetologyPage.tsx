@@ -1,8 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
-import { getService, images, site, videos, whatsappLink } from "@/lib/site";
+import { cosmetologyInstagram, getService, images, site, videos, whatsappLink } from "@/lib/site";
 import SplitText from "@/components/SplitText";
-import Icon from "@/components/Icon";
+import Icon, { InstagramIcon } from "@/components/Icon";
 import VideoFrame from "@/components/VideoFrame";
 import { Faq } from "@/components/ui";
 import EnquiryForm, { WhatsAppIcon } from "@/components/EnquiryForm";
@@ -167,7 +167,17 @@ export default function CosmetologyPage() {
                 </li>
               ))}
             </ul>
-            <a href="#book" className="btn-primary sheen mt-8">Book with Dr. Sukhmani</a>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
+              <a href="#book" className="btn-primary sheen">Book with Dr. Sukhmani</a>
+              <a
+                href={cosmetologyInstagram.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-outline"
+              >
+                <InstagramIcon size={17} /> @{cosmetologyInstagram.handle}
+              </a>
+            </div>
           </div>
         </div>
       </section>

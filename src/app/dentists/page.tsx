@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { dentists } from "@/lib/site";
+import { dentists, images } from "@/lib/site";
 import { CtaBand, Monogram, PageHero, Photo } from "@/components/ui";
-import { images } from "@/lib/site";
+import { InstagramIcon } from "@/components/Icon";
 
 export const metadata: Metadata = {
   title: "Our Dentists",
@@ -27,6 +27,18 @@ export default function Dentists() {
                   <div><dt className="font-semibold text-navy">Qualifications</dt><dd className="text-gray-600">[to be confirmed]</dd></div>
                   <div><dt className="font-semibold text-navy">Registration</dt><dd className="text-gray-600">[to be confirmed]</dd></div>
                 </dl>
+                {d.instagram && (
+                  <div className="mt-6">
+                    <a
+                      href={d.instagram.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-outline !min-h-10 !px-5 text-[14px]"
+                    >
+                      <InstagramIcon size={16} /> @{d.instagram.handle}
+                    </a>
+                  </div>
+                )}
               </div>
             </article>
           ))}

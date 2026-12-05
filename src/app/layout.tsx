@@ -19,6 +19,9 @@ export const metadata: Metadata = {
   },
   description: `Dental implants, smile designing, root canal & facial aesthetics in Ambala Cantt. Rated ${site.rating}★ from ${site.reviewCount} Google reviews. Serving patients since ${site.since}.`,
   openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
+  verification: {
+    google: "U5pYaU--A7y5qc2AnCLbSvCH6txAG6YE7xo5FU5VOvY",
+  },
 };
 
 const jsonLd = {

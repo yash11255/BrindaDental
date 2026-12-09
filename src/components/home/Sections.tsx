@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { dentists, fullAddress, generalFaqs, images, mapsEmbedSrc, mapsLink, serviceHref, services, site, videos, whatsappLink } from "@/lib/site";
+import { dentistHref, dentists, fullAddress, generalFaqs, images, mapsEmbedSrc, mapsLink, serviceHref, services, site, videos, whatsappLink } from "@/lib/site";
 import { Faq, Photo } from "@/components/ui";
 import Icon, { serviceIcon } from "@/components/Icon";
 import QuickBook from "@/components/home/QuickBook";
@@ -117,7 +117,7 @@ export function WhyTrust() {
   const points = [
     { icon: "shield", title: "Sterilised, every time", text: "Instruments autoclaved and opened from sealed pouches in front of you. [confirm process]" },
     { icon: "wallet", title: "Transparent pricing", text: "A written, itemised estimate before any treatment begins — no surprises." },
-    { icon: "award", title: "Experienced specialists", text: "Implants and smile design by Dr. Bindra; skin and lasers by Dr. Sukhmani." },
+    { icon: "award", title: "Experienced specialists", text: "Implants and cosmetic dentistry by Dr. Himanshu Bindra; pediatric dentistry and cosmetology by Dr. Sukhmani Bindra." },
     { icon: "heart", title: "Gentle, unhurried care", text: "We explain before we examine, numb properly, and stop when you raise your hand." },
   ];
   return (
@@ -170,12 +170,13 @@ export function Doctors() {
                 </span>
               )}
               <div className="flex-1">
-                <h3 className="font-serif text-xl font-bold text-ink">{d.name}</h3>
+                <h3 className="font-serif text-xl font-bold text-ink">{d.name}, {d.qualifications}</h3>
                 <p className="mt-0.5 text-sm font-medium text-clay">{d.role}</p>
-                <p className="mt-2 text-[15px] leading-relaxed text-muted">{d.bio}</p>
+                <p className="num mt-0.5 text-xs text-muted">Reg. No. {d.registrationNumber}</p>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{d.summary}</p>
                 <div className="mt-4 flex flex-wrap gap-3">
-                  <Link href="/dentists" className="text-sm font-semibold text-forest hover:underline">View profile</Link>
-                  <Link href="/book-appointment" className="text-sm font-semibold text-clay hover:underline">Book with {d.name.split(" ")[0]} {d.name.split(" ")[1]}</Link>
+                  <Link href={dentistHref(d.slug)} className="text-sm font-semibold text-forest hover:underline">View profile</Link>
+                  <Link href="/book-appointment" className="text-sm font-semibold text-clay hover:underline">Book with {d.name}</Link>
                 </div>
               </div>
             </li>

@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import { serviceHref, services, site } from "@/lib/site";
+import { dentistHref, dentists, serviceHref, services, site } from "@/lib/site";
 import { getSitemapBlogPosts } from "@/sanity/queries";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -7,6 +7,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "",
     "/about",
     "/dentists",
+    ...dentists.map((d) => dentistHref(d.slug)),
     "/services",
     "/blog",
     "/gallery",

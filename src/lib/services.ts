@@ -291,7 +291,7 @@ export const services: Service[] = [
     short: "Gentle, unhurried visits for children",
     tagline: "Good first experiences make for confident adult patients.",
     intro:
-      "We keep children's visits short, friendly and explained in words they understand. Parents stay in the room. The goal is healthy teeth — and a child who isn't afraid of coming back. [confirm offered]",
+      "We keep children's visits short, friendly and explained in words they understand, overseen by Consultant Pediatric Dentist Dr. Sukhmani Bindra. Parents stay in the room. The goal is healthy teeth — and a child who isn't afraid of coming back.",
     facts: [
       { label: "Visit length", value: "~30 min" },
       { label: "First visit", value: "By age 1–2" },
@@ -321,7 +321,7 @@ export const services: Service[] = [
       "No bottles of milk or juice in bed",
       "Bring them for check-ups every six months",
     ],
-    performedBy: "Dr. Himanshu Bindra & team",
+    performedBy: "Dr. Sukhmani Bindra",
     faqs: [
       { q: "When should my child first see a dentist?", a: "Ideally when the first tooth appears or by their first birthday — early visits are mostly about getting comfortable." },
       { q: "Do baby teeth really matter if they fall out anyway?", a: "Yes. They hold space for adult teeth, and decay in baby teeth can cause pain and infection." },
@@ -433,14 +433,14 @@ export const services: Service[] = [
     icon: "💧",
     category: "Aesthetics",
     image: "facial",
-    short: "Cosmetology by Dr. Sukhmani",
+    short: "Cosmetology by Dr. Sukhmani Bindra",
     tagline: "Clinical skin care, in the same trusted building.",
     intro:
-      "The Centre for Facial Aesthetics & Lasers, led by Dr. Sukhmani, offers medical-grade skin and laser treatments right next to the dental clinic — with the same standards of hygiene, honest advice and easy booking.",
+      "The Centre for Facial Aesthetics & Lasers, led by Dr. Sukhmani Bindra (BDS, Consultant Pediatric Dentist and Cosmetologist), offers medical-grade skin and laser treatments right next to the dental clinic — with the same standards of hygiene, honest advice and easy booking.",
     facts: [
       { label: "Consultation", value: "30 min" },
       { label: "Sessions", value: "Varies" },
-      { label: "Led by", value: "Dr. Sukhmani" },
+      { label: "Led by", value: "Dr. Sukhmani Bindra" },
       { label: "Location", value: "Next door" },
     ],
     signs: [
@@ -459,7 +459,7 @@ export const services: Service[] = [
       { name: "Anti-ageing care", text: "Treatments to soften fine lines and improve skin texture.", duration: "Consultation first", image: "/images/treatments/anti-ageing.jpg" },
     ],
     benefits: [
-      { title: "Medical supervision", text: "Treatments planned and overseen by Dr. Sukhmani, not a beautician." },
+      { title: "Medical supervision", text: "Treatments planned and overseen by Dr. Sukhmani Bindra, not a beautician." },
       { title: "Honest advice", text: "If a treatment won't help your skin type, we'll say so." },
       { title: "Shared trust", text: "The same hygiene standards and booking desk as the dental clinic." },
     ],
@@ -475,10 +475,10 @@ export const services: Service[] = [
       "Skip scrubs and active creams for a few days after a peel",
       "Keep skin moisturised and follow the home-care routine given",
     ],
-    performedBy: "Dr. Sukhmani",
+    performedBy: "Dr. Sukhmani Bindra",
     faqs: [
       { q: "Is this part of the dental clinic?", a: "It's a dedicated cosmetology wing in the same building, sharing reception and booking." },
-      { q: "Is laser hair reduction safe for Indian skin?", a: "Yes, when settings are chosen for your skin type. Dr. Sukhmani assesses this at the consultation. [confirm device]" },
+      { q: "Is laser hair reduction safe for Indian skin?", a: "Yes, when settings are chosen for your skin type. Dr. Sukhmani Bindra assesses this at the consultation." },
       { q: "How many sessions will I need?", a: "It depends on the treatment and your skin. You'll get an estimate in your written plan after the consultation." },
       { q: "Is there any downtime?", a: "Most treatments have little or none. Some peels cause mild flaking for a few days — we'll tell you beforehand." },
     ],

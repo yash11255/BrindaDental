@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { dentists, images, site } from "@/lib/site";
+import Link from "next/link";
+import { dentistHref, dentists, images, site } from "@/lib/site";
 import { CtaBand, Monogram, Photo, RatingBadge } from "@/components/ui";
 import { InstagramIcon } from "@/components/Icon";
 
@@ -27,7 +28,7 @@ export default function About() {
           <h1 className="mt-2 text-3xl font-extrabold tracking-tight text-navy md:text-4xl">A centre for dental excellence since {site.since}</h1>
           <p className="mt-4 text-lg text-gray-600">
             What began as a neighbourhood dental practice in Sadar Bazar has grown into a multi-specialty clinic — home to the Dr. Bindra
-            Institute for Dental Implants &amp; Smile Designing and the Centre for Facial Aesthetics &amp; Lasers. [founding story to confirm]
+            Institute for Dental Implants &amp; Smile Designing and the Centre for Facial Aesthetics &amp; Lasers.
           </p>
         </div>
       </section>
@@ -52,21 +53,30 @@ export default function About() {
           <p className="eyebrow">Our team</p>
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {dentists.map((d) => (
-              <div key={d.name} className="card overflow-hidden">
-                {d.photo ? <Photo src={d.photo} label={d.name} className="aspect-[4/3] rounded-none" position="50% 25%" sizes="(min-width: 1024px) 33vw, 50vw" /> : <Monogram name={d.name} className="aspect-[4/3] rounded-none" />}
+              <div key={d.slug} className="card overflow-hidden">
+                {d.photo ? <Photo src={d.photo} label={`${d.name}, ${d.qualifications}`} className="aspect-[4/3] rounded-none" position="50% 25%" sizes="(min-width: 1024px) 33vw, 50vw" /> : <Monogram name={d.name} className="aspect-[4/3] rounded-none" />}
                 <div className="p-5">
-                  <p className="font-bold text-navy">{d.name}</p>
+                  <p className="font-bold text-navy">
+                    <Link href={dentistHref(d.slug)} className="hover:text-forest hover:underline">{d.name}</Link>
+                    <span className="ml-1.5 text-xs font-semibold text-gold">{d.qualifications}</span>
+                  </p>
                   <p className="text-sm text-gray-600">{d.role}</p>
-                  {d.instagram && (
-                    <a
-                      href={d.instagram.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-forest hover:underline"
-                    >
-                      <InstagramIcon size={15} /> @{d.instagram.handle}
-                    </a>
-                  )}
+                  <p className="num mt-1 text-xs text-muted">Reg. No. {d.registrationNumber}</p>
+                  <div className="mt-3 flex flex-wrap items-center gap-3">
+                    <Link href={dentistHref(d.slug)} className="text-[13.5px] font-semibold text-forest hover:underline">
+                      View profile →
+                    </Link>
+                    {d.instagram && (
+                      <a
+                        href={d.instagram.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-forest hover:underline"
+                      >
+                        <InstagramIcon size={15} /> @{d.instagram.handle}
+                      </a>
+                    )}
+                  </div>
                 </div>
               </div>
             ))}

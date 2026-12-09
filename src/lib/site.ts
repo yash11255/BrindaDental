@@ -47,28 +47,104 @@ export const nav = [
 export * from "./services";
 import { services } from "./services";
 
-export const dentists = [
+export type DentistProfile = {
+  slug: string;
+  name: string;
+  givenName: string;
+  familyName: string;
+  qualifications: string;
+  qualificationFull: string;
+  role: string;
+  roles: string[];
+  registrationNumber: string;
+  registrationCouncil: string;
+  photo?: string;
+  bio: string;
+  summary: string;
+  focus: string[];
+  knowsAbout: string[];
+  serviceSlugs: string[];
+  instagram?: { handle: string; url: string };
+};
+
+export const dentists: DentistProfile[] = [
   {
+    slug: "dr-himanshu-bindra",
     name: "Dr. Himanshu Bindra",
-    photo: "/images/clinic/dr-bindra-portrait.jpg" as string | undefined,
-    role: "Founder · Dental Implants & Smile Designing",
-    bio: "Leads the practice and personally oversees every treatment plan, from consultation through aftercare.",
+    givenName: "Himanshu",
+    familyName: "Bindra",
+    qualifications: "BDS",
+    qualificationFull: "Bachelor of Dental Surgery (BDS)",
+    role: "Consultant Implantologist · Cosmetic & Aesthetic Dentist",
+    roles: ["Consultant Implantologist", "Cosmetic & Aesthetic Dentist"],
+    registrationNumber: "HN007300",
+    registrationCouncil: "Haryana State Dental Council",
+    photo: "/images/clinic/dr-bindra-portrait.jpg",
+    bio: "Founder of Dr. Bindra Dental Care Centre and the Dr. Bindra Institute for Dental Implants & Smile Designing. As a Consultant Implantologist and Cosmetic & Aesthetic Dentist, Dr. Himanshu Bindra personally plans and oversees implantology, smile designing, restorative, and aesthetic dental care from consultation through aftercare.",
+    summary: "Consultant Implantologist & Cosmetic and Aesthetic Dentist personally overseeing implant, smile design, and restorative dental treatment plans.",
+    focus: ["Dental implants", "Cosmetic & aesthetic dentistry", "Smile designing", "Root canal treatment", "Clear aligners"],
+    knowsAbout: [
+      "Dental Implants",
+      "Implantology",
+      "Cosmetic Dentistry",
+      "Aesthetic Dentistry",
+      "Smile Designing",
+      "Teeth Whitening",
+      "Clear Aligners",
+      "Root Canal Treatment",
+      "Restorative Dentistry",
+      "Preventive Dental Care",
+    ],
+    serviceSlugs: [
+      "dental-implants",
+      "smile-designing",
+      "root-canal-treatment",
+      "teeth-whitening",
+      "clear-aligners",
+      "checkup-and-cleaning",
+      "emergency-dental-care",
+    ],
     instagram: {
       handle: "implantologist_drbindra",
       url: "https://www.instagram.com/implantologist_drbindra",
     },
   },
   {
-    name: "Dr. Sukhmani",
-    photo: "/images/clinic/dr-sukhmani-portrait.jpg" as string | undefined,
-    role: "Cosmetologist · Facial Aesthetics & Lasers",
-    bio: "Heads the Centre for Facial Aesthetics & Lasers.",
+    slug: "dr-sukhmani-bindra",
+    name: "Dr. Sukhmani Bindra",
+    givenName: "Sukhmani",
+    familyName: "Bindra",
+    qualifications: "BDS",
+    qualificationFull: "Bachelor of Dental Surgery (BDS)",
+    role: "Consultant Pediatric Dentist and Cosmetologist",
+    roles: ["Consultant Pediatric Dentist", "Cosmetologist"],
+    registrationNumber: "HN010057",
+    registrationCouncil: "Haryana State Dental Council",
+    photo: "/images/clinic/dr-sukhmani-portrait.jpg",
+    bio: "Consultant Pediatric Dentist and Cosmetologist at Dr. Bindra Dental Care Centre, heading the Centre for Facial Aesthetics & Lasers alongside gentle, child-friendly preventive and pediatric dental care.",
+    summary: "Consultant Pediatric Dentist and Cosmetologist leading children's dentistry and medical-grade facial aesthetics & laser treatments.",
+    focus: ["Pediatric dentistry", "Clinical cosmetology", "Facial aesthetics & lasers", "Medi-facials & chemical peels"],
+    knowsAbout: [
+      "Pediatric Dentistry",
+      "Children's Dentistry",
+      "Clinical Cosmetology",
+      "Facial Aesthetics",
+      "Laser Hair Reduction",
+      "Chemical Peels",
+      "HydraFacial & Medi-Facials",
+      "Acne & Scar Treatment",
+      "Pigmentation & Anti-Ageing Care",
+    ],
+    serviceSlugs: ["kids-dentistry", "facial-aesthetics"],
     instagram: {
       handle: "dr.cosmetologist_sukhmani",
       url: "https://www.instagram.com/dr.cosmetologist_sukhmani",
     },
   },
 ];
+
+export const getDentist = (slug: string) => dentists.find((d) => d.slug === slug);
+export const dentistHref = (slug: string) => `/dentists/${slug}`;
 
 // Reviews now come live from Google (see lib/googleReviews.ts). Kept empty so no invented reviews are ever shown.
 export const testimonials: { name: string; text: string; stars: number }[] = [];
@@ -95,7 +171,7 @@ export const careGroups: CareGroup[] = [
     items: [
       { name: "Check-up & cleaning", slug: "checkup-and-cleaning", duration: "40–50 min", visits: "1 visit", from: null, note: "Exam, scaling and polish, with X-rays only if your dentist sees a reason." },
       { name: "Fillings", duration: "30–45 min", visits: "1 visit", from: null, note: "Tooth-coloured composite, matched to the shade around it." },
-      { name: "Children's dentistry", slug: "kids-dentistry", duration: "30 min", visits: "1 visit", from: null, note: "Short, unhurried visits. Parents stay in the room." },
+      { name: "Children's dentistry", slug: "kids-dentistry", duration: "30 min", visits: "1 visit", from: null, note: "Short, unhurried pediatric visits with Dr. Sukhmani Bindra. Parents stay in the room." },
     ],
   },
   {
@@ -107,7 +183,7 @@ export const careGroups: CareGroup[] = [
       { name: "Smile designing", slug: "smile-designing", duration: "60 min consult", visits: "2–4 visits", from: null, note: "A plan built around your face, previewed with you before anything is changed." },
       { name: "Teeth whitening", slug: "teeth-whitening", duration: "60–75 min", visits: "1 visit", from: null, note: "In-clinic, with your gums protected throughout." },
       { name: "Clear aligners", slug: "clear-aligners", duration: "45 min consult", visits: "Every 6–8 weeks", from: null, note: "Removable trays for mild to moderate crowding." },
-      { name: "Facial aesthetics & lasers", slug: "facial-aesthetics", duration: "30–60 min", visits: "Varies", from: null, note: "Skin and laser care by Dr. Sukhmani, in the wing next door." },
+      { name: "Facial aesthetics & lasers", slug: "facial-aesthetics", duration: "30–60 min", visits: "Varies", from: null, note: "Skin and laser care by Dr. Sukhmani Bindra, in the wing next door." },
     ],
   },
   {
@@ -172,11 +248,11 @@ export const images = {
   implantSign: { src: c("implantologist-sign"), alt: "Implantologist Dr. Bindra sign in the treatment room" },
   facial: { src: c("cosmetology-room"), alt: "Cosmetology treatment room with aesthetic bed and ring light" },
   cosmetologyBed: { src: c("cosmetology-bed"), alt: "Aesthetic treatment bed in the cosmetology wing" },
-  cosmetologyTeam: { src: c("cosmetology-team"), alt: "Dr. Sukhmani and the clinical team in the cosmetology wing" },
-  drSukhmaniMediFacial: { src: c("dr-sukhmani-medifacial"), alt: "Dr. Sukhmani presenting Exoluxe Exosome MediFacial and Etrelume Mesofacial treatments" },
+  cosmetologyTeam: { src: c("cosmetology-team"), alt: "Dr. Sukhmani Bindra and the clinical team in the cosmetology wing" },
+  drSukhmaniMediFacial: { src: c("dr-sukhmani-medifacial"), alt: "Dr. Sukhmani Bindra presenting Exoluxe Exosome MediFacial and Etrelume Mesofacial treatments" },
   frontReception: { src: c("front-reception"), alt: "Main reception desk at Dr. Bindra Dental Care Centre with backlit gold logo" },
   reception: { src: c("reception"), alt: "Cosmetology consultation corner with the clinic logo and skincare shelves" },
-  consultation: { src: c("consultation"), alt: "Dr. Sukhmani at the consultation desk" },
+  consultation: { src: c("consultation"), alt: "Dr. Sukhmani Bindra at the consultation desk" },
   implantModels: { src: c("implant-models"), alt: "3D-printed full-arch dental implant models prepared for treatment planning" },
   // explanatory stock
   checkup: { src: "/images/checkup.jpg", alt: "A dentist gently examining a young boy's teeth" },

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { dentists, images, serviceHref, services, site, videos, whatsappLink, type Service } from "@/lib/site";
+import { dentistHref, dentists, images, serviceHref, services, site, videos, whatsappLink, type Service } from "@/lib/site";
+import { buildServicePageSchema } from "@/lib/schema";
 import { Faq, Photo } from "@/components/ui";
 import EnquiryForm, { WhatsAppIcon } from "@/components/EnquiryForm";
 import Icon from "@/components/Icon";
@@ -23,17 +24,13 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
     ["book", "Book"],
   ];
 
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: s.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
+  const schema = buildServicePageSchema(s, aesthetics ? "/cosmetology" : serviceHref(s.slug));
 
   const dark = aesthetics;
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       {/* ── HERO ─ 7:5 ── */}
       <section className={`relative overflow-hidden ${dark ? "bg-ink text-paper/80" : "bg-blush"}`}>
@@ -51,7 +48,7 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
               {dark ? <span>Cosmetology</span> : <><Link href="/services" className="hover:underline">Treatments</Link><span aria-hidden> / </span><span className="text-ink">{s.name}</span></>}
             </nav>
             <p className={`mt-6 text-[12px] font-medium uppercase tracking-[0.16em] ${dark ? "text-[#e7b8a0]" : "text-clay"}`}>
-              {dark ? "Centre for Facial Aesthetics & Lasers · Dr. Sukhmani" : `${s.category === "Implants" ? "Dr. Bindra Institute for Dental Implants" : s.category + " dentistry"}`}
+              {dark ? "Centre for Facial Aesthetics & Lasers · Dr. Sukhmani Bindra" : `${s.category === "Implants" ? "Dr. Bindra Institute for Dental Implants" : s.category + " dentistry"}`}
             </p>
             <h1 className={`mt-3 font-serif text-[2.4rem] leading-[1.06] tracking-[-0.02em] md:text-[3.6rem] ${dark ? "text-paper" : "text-ink"}`}>
               {dark ? "Cosmetology & Laser Treatments" : s.name}
@@ -86,7 +83,13 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
               )}
               <span>
                 <span className="block text-xs text-muted">Performed by</span>
-                <span className="block text-[15px] font-medium">{s.performedBy}</span>
+                {doctor ? (
+                  <Link href={dentistHref(doctor.slug)} className="block text-[15px] font-medium hover:text-forest hover:underline">
+                    {s.performedBy}, {doctor.qualifications}
+                  </Link>
+                ) : (
+                  <span className="block text-[15px] font-medium">{s.performedBy}</span>
+                )}
               </span>
             </div>
           </div>
@@ -145,8 +148,13 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
                   </span>
                 )}
                 <div>
-                  <p className="font-medium text-ink">{doctor.name}</p>
+                  <p className="font-medium text-ink">
+                    <Link href={dentistHref(doctor.slug)} className="hover:text-forest hover:underline">
+                      {doctor.name}, {doctor.qualifications}
+                    </Link>
+                  </p>
                   <p className="text-sm text-muted">{doctor.role}</p>
+                  <p className="num mt-0.5 text-xs text-muted">Reg. No. {doctor.registrationNumber} ({doctor.registrationCouncil})</p>
                   <p className="mt-2 text-[15px] leading-relaxed">{doctor.bio}</p>
                 </div>
               </div>
@@ -213,7 +221,7 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
                 <p className="eyebrow">Meet your cosmetologist</p>
                 <h2 className="h2 mt-2">Skin care planned by a doctor, not a salon.</h2>
                 <p className="mt-4 text-[17px] leading-relaxed text-muted">
-                  Every skin and laser treatment at the Centre for Facial Aesthetics &amp; Lasers starts with a consultation with Dr. Sukhmani — your skin type, history and goals — before a written plan is made.
+                  Every skin and laser treatment at the Centre for Facial Aesthetics &amp; Lasers starts with a consultation with Dr. Sukhmani Bindra — your skin type, history and goals — before a written plan is made.
                 </p>
               </div>
               <ul data-reveal-stagger className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -223,7 +231,7 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
                   </li>
                 ))}
               </ul>
-              <a href="#book" className="btn-primary mt-8 !rounded-xl">Book a consultation with Dr. Sukhmani</a>
+              <a href="#book" className="btn-primary mt-8 !rounded-xl">Book a consultation with Dr. Sukhmani Bindra</a>
             </div>
           </div>
 

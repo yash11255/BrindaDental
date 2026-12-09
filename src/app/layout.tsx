@@ -6,7 +6,8 @@ import Footer from "@/components/Footer";
 import MobileBookBar from "@/components/MobileBookBar";
 import ChatAssistant from "@/components/ChatAssistant";
 import Reveal from "@/components/Reveal";
-import { cosmetologyInstagram, instagram, site } from "@/lib/site";
+import { site } from "@/lib/site";
+import { buildSiteGraphSchema } from "@/lib/schema";
 
 const inter = Karla({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], variable: "--font-inter" });
 const display = Montserrat({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-display" });
@@ -17,31 +18,14 @@ export const metadata: Metadata = {
     default: "Dentist in Ambala Cantt | Dr. Bindra Dental Care Centre",
     template: "%s | Dr. Bindra Dental Care Centre",
   },
-  description: `Dental implants, smile designing, root canal & facial aesthetics in Ambala Cantt. Rated ${site.rating}★ from ${site.reviewCount} Google reviews. Serving patients since ${site.since}.`,
+  description: `Dental implants, smile designing, root canal, pediatric dentistry & facial aesthetics in Ambala Cantt by Dr. Himanshu Bindra (BDS) and Dr. Sukhmani Bindra (BDS). Rated ${site.rating}★ from ${site.reviewCount} Google reviews. Serving patients since ${site.since}.`,
   openGraph: { type: "website", siteName: site.name, locale: "en_IN" },
   verification: {
     google: "U5pYaU--A7y5qc2AnCLbSvCH6txAG6YE7xo5FU5VOvY",
   },
 };
 
-const jsonLd = {
-  "@context": "https://schema.org",
-  "@type": "Dentist",
-  name: site.name,
-  url: site.url,
-  telephone: site.phone,
-  foundingDate: String(site.since),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: site.address.street,
-    addressLocality: site.address.city,
-    addressRegion: site.address.region,
-    postalCode: site.address.postalCode,
-    addressCountry: site.address.country,
-  },
-  aggregateRating: { "@type": "AggregateRating", ratingValue: site.rating, reviewCount: site.reviewCount },
-  sameAs: [instagram.url, cosmetologyInstagram.url],
-};
+const jsonLd = buildSiteGraphSchema();
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (

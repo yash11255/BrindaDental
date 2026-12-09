@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PortableArticle } from "@/components/blog/PortableArticle";
 import { CtaBand, Faq } from "@/components/ui";
 import { site } from "@/lib/site";
+import { CLINIC_ID, dentistSchemaId, matchDentistByName } from "@/lib/schema";
 import { urlFor } from "@/sanity/image";
 import { formatBlogDate, getBlogPost, getRelatedBlogPosts } from "@/sanity/queries";
 
@@ -58,6 +59,7 @@ export default async function BlogPostPage({ params }: Props) {
     ? urlFor(post.coverImage).width(1400).height(788).fit("crop").url()
     : post.coverImage?.url;
 
+  const matchedDoctor = matchDentistByName(post.author?.name);
   const schema = {
     "@context": "https://schema.org",
     "@graph": [
@@ -78,8 +80,10 @@ export default async function BlogPostPage({ params }: Props) {
         inLanguage: "en-IN",
         isAccessibleForFree: true,
         mainEntityOfPage: { "@id": `${url}#webpage` },
-        author: { "@type": "Person", name: authorName },
-        publisher: { "@type": "Dentist", name: site.name, url: site.url },
+        author: matchedDoctor
+          ? { "@id": dentistSchemaId(matchedDoctor.slug) }
+          : { "@type": "Person", name: authorName },
+        publisher: { "@id": CLINIC_ID },
         ...(post.publishedAt ? { datePublished: post.publishedAt } : {}),
         ...(post.updatedAt ? { dateModified: post.updatedAt } : {}),
         ...(post.readingTime ? { timeRequired: `PT${post.readingTime}M` } : {}),

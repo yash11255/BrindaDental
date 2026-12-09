@@ -19,8 +19,8 @@ export default function HeroLuxe() {
             <SplitText text="Where every *smile* is designed with care." accentClassName="text-[#e9c99a]" />
           </h1>
           <p className="fade-up mt-3.5 max-w-[33rem] text-[15px] leading-[1.65] text-white/85 sm:mt-4 sm:text-[17px] lg:mt-5 lg:text-[17.5px] [animation-delay:.32s]">
-            Implants, smile design, root canals and skin &amp; laser care — planned personally by Dr. Himanshu Bindra
-            and Dr. Sukhmani, on Ram Bagh Road, Ambala Cantt.
+            Implants, cosmetic &amp; pediatric dentistry, root canals, and skin &amp; laser care — planned personally by Dr. Himanshu Bindra
+            and Dr. Sukhmani Bindra, on Ram Bagh Road, Ambala Cantt.
           </p>
           <div className="fade-up mt-5 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-7 lg:mt-8 [animation-delay:.46s]">
             <Link

@@ -39,14 +39,14 @@ export default function Contact() {
                   <InstagramIcon size={15} className="shrink-0" />
                   <span>@{instagram.handle}</span>
                 </a>
-                <span className="block text-xs text-gray-600">Dental · Dr. Himanshu Bindra</span>
+                <span className="block text-xs text-gray-600">Dental &amp; Implants · Dr. Himanshu Bindra (BDS)</span>
               </li>
               <li>
                 <a href={cosmetologyInstagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-forest hover:underline">
                   <InstagramIcon size={15} className="shrink-0" />
                   <span>@{cosmetologyInstagram.handle}</span>
                 </a>
-                <span className="block text-xs text-gray-600">Cosmetology · Dr. Sukhmani</span>
+                <span className="block text-xs text-gray-600">Pediatric Dentistry &amp; Cosmetology · Dr. Sukhmani Bindra (BDS)</span>
               </li>
             </ul>
           </div>

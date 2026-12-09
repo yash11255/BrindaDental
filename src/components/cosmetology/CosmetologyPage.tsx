@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { cosmetologyInstagram, getService, images, site, videos, whatsappLink } from "@/lib/site";
+import { cosmetologyInstagram, dentistHref, dentists, getService, images, site, videos, whatsappLink } from "@/lib/site";
+import { buildServicePageSchema } from "@/lib/schema";
 import SplitText from "@/components/SplitText";
 import Icon, { InstagramIcon } from "@/components/Icon";
 import VideoFrame from "@/components/VideoFrame";
@@ -12,16 +13,13 @@ const ICONS = ["sparkle", "face", "heart", "shield", "star", "award"];
 
 export default function CosmetologyPage() {
   const s = getService("facial-aesthetics")!;
+  const doctor = dentists[1];
   const subs = s.subTreatments ?? [];
-  const faqLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    mainEntity: s.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
-  };
+  const schema = buildServicePageSchema(s, "/cosmetology");
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }} />
 
       {/* ── HERO ── */}
       <section className="bg-blush">
@@ -34,7 +32,7 @@ export default function CosmetologyPage() {
               Centre for Facial Aesthetics &amp; Lasers
             </p>
             <h1 className="mt-4 font-serif text-[2.1rem] font-semibold leading-[1.15] tracking-[-0.015em] text-forest sm:text-[2.6rem] lg:text-[3rem]">
-              <SplitText text="Skin & laser care by *Dr. Sukhmani*" />
+              <SplitText text="Skin & laser care by *Dr. Sukhmani Bindra*" />
             </h1>
             <p className="fade-up mt-5 max-w-[34rem] text-[17px] leading-[1.7] text-ink-soft [animation-delay:.45s]">
               Medical-grade skin treatments in the clinic&apos;s dedicated cosmetology wing — every plan starts with a
@@ -60,15 +58,16 @@ export default function CosmetologyPage() {
                 <Image src={images.facial.src} alt={images.facial.alt} fill priority sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
               </div>
               {/* doctor card — bottom-left */}
-              <div className="absolute bottom-0 left-4 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-[0_20px_50px_-20px_rgba(61,15,31,.5)] motion-safe:animate-[fade-up_1s_.6s_both] sm:-left-6">
+              <Link href={dentistHref(doctor.slug)} className="absolute bottom-0 left-4 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-[0_20px_50px_-20px_rgba(61,15,31,.5)] transition hover:ring-2 hover:ring-gold/60 motion-safe:animate-[fade-up_1s_.6s_both] sm:-left-6">
                 <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-gold/60">
-                  <Image src="/images/clinic/dr-sukhmani-portrait.jpg" alt="Dr. Sukhmani" fill sizes="56px" className="object-cover" />
+                  <Image src="/images/clinic/dr-sukhmani-portrait.jpg" alt={`${doctor.name}, ${doctor.qualifications}`} fill sizes="56px" className="object-cover" />
                 </span>
                 <span>
-                  <span className="block font-serif text-[15px] font-semibold text-forest">Dr. Sukhmani</span>
-                  <span className="block text-[12.5px] text-muted">Cosmetologist</span>
+                  <span className="block font-serif text-[15px] font-semibold text-forest">{doctor.name}, {doctor.qualifications}</span>
+                  <span className="block text-[12px] text-muted">{doctor.role}</span>
+                  <span className="num block text-[11px] text-muted">Reg. No. {doctor.registrationNumber}</span>
                 </span>
-              </div>
+              </Link>
               {/* stat card — top-right */}
               <div className="absolute -top-4 right-4 rounded-2xl bg-forest px-5 py-3 text-white shadow-xl motion-safe:animate-[fade-up_1s_.8s_both] sm:-right-4">
                 <p className="font-serif text-2xl font-semibold leading-none">{subs.length}</p>
@@ -142,22 +141,23 @@ export default function CosmetologyPage() {
         </div>
       </section>
 
-      {/* ── Meet Dr. Sukhmani ── */}
+      {/* ── Meet Dr. Sukhmani Bindra ── */}
       <section className="section bg-blush">
         <div className="container-x grid items-center gap-12 lg:grid-cols-12">
           <div data-reveal className="relative mx-auto w-full max-w-sm lg:col-span-5">
             <div aria-hidden className="absolute -bottom-4 -left-4 h-full w-full rounded-t-full border border-gold/60" />
             <div className="relative aspect-[4/5] overflow-hidden rounded-t-full bg-white shadow-2xl">
-              <Image src="/images/clinic/dr-sukhmani.jpg" alt="Dr. Sukhmani in the cosmetology wing" fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover object-[50%_20%]" />
+              <Image src="/images/clinic/dr-sukhmani.jpg" alt="Dr. Sukhmani Bindra in the cosmetology wing" fill sizes="(min-width: 1024px) 30vw, 80vw" className="object-cover object-[50%_20%]" />
             </div>
           </div>
           <div data-reveal className="lg:col-span-7">
             <p className="text-[12px] font-semibold uppercase tracking-[0.28em] text-gold">Meet your cosmetologist</p>
-            <h2 className="mt-3 font-serif text-[2.1rem] font-semibold leading-tight text-forest md:text-[2.8rem]"><SplitText text="Dr. Sukhmani" /></h2>
-            <p className="mt-1 text-[15px] font-medium text-ink-soft">Cosmetologist · Centre for Facial Aesthetics &amp; Lasers</p>
+            <h2 className="mt-3 font-serif text-[2.1rem] font-semibold leading-tight text-forest md:text-[2.8rem]"><SplitText text={doctor.name} /></h2>
+            <p className="mt-1 text-[15px] font-medium text-ink-soft">{doctor.qualifications} · {doctor.role}</p>
+            <p className="num mt-0.5 text-[13px] text-muted">Reg. No. {doctor.registrationNumber} ({doctor.registrationCouncil})</p>
             <div className="mt-5 h-px w-24 bg-gold/60" />
             <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">
-              Dr. Sukhmani heads the clinic&apos;s cosmetology wing. Every treatment begins with a one-to-one skin consultation and a written plan —
+              Dr. Sukhmani Bindra heads the clinic&apos;s cosmetology wing alongside pediatric dental care. Every treatment begins with a one-to-one skin consultation and a written plan —
               number of sessions, expected results and cost — so you know exactly what to expect before you begin.
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
@@ -168,7 +168,8 @@ export default function CosmetologyPage() {
               ))}
             </ul>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href="#book" className="btn-primary sheen">Book with Dr. Sukhmani</a>
+              <a href="#book" className="btn-primary sheen">Book with Dr. Sukhmani Bindra</a>
+              <Link href={dentistHref(doctor.slug)} className="btn-outline">View profile</Link>
               <a
                 href={cosmetologyInstagram.url}
                 target="_blank"

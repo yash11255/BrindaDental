@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { dentists, images, serviceHref, services, site } from "@/lib/site";
+import { dentistHref, dentists, images, serviceHref, services, site } from "@/lib/site";
 import Icon, { serviceIcon } from "@/components/Icon";
 import SplitText from "@/components/SplitText";
 
@@ -38,7 +38,8 @@ export function DoctorIntro() {
         <div data-reveal className="lg:col-span-7">
           <p className="text-[13px] font-semibold uppercase tracking-[0.2em] text-gold">Meet the founder</p>
           <h2 className="mt-3 font-serif text-[2.1rem] font-semibold leading-tight tracking-[-0.015em] text-forest md:text-[2.8rem]"><SplitText text={d.name} /></h2>
-          <p className="mt-1 text-[15px] font-medium text-ink-soft">{d.role}</p>
+          <p className="mt-1 text-[15px] font-medium text-ink-soft">{d.qualifications} · {d.role}</p>
+          <p className="num mt-0.5 text-[13px] text-muted">Reg. No. {d.registrationNumber} ({d.registrationCouncil})</p>
           <div className="mt-5 h-px w-24 bg-gold/60" />
           <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">
             Dr. Himanshu Bindra founded the clinic in {site.since} as a Centre for Dental Excellence in Sadar Bazar, Ambala Cantt, and later
@@ -46,7 +47,7 @@ export function DoctorIntro() {
             from the first consultation to the final crown — and is known among patients for explaining every option clearly before treatment.
           </p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {["Implantologist & smile designer", `Treating patients since ${site.since}`, "Painless, patient-first approach", `${site.rating}★ from ${site.reviewCount}+ Google reviews`].map((t) => (
+            {["Consultant Implantologist", "Cosmetic & Aesthetic Dentist", `Reg. No. ${d.registrationNumber} · Since ${site.since}`, `${site.rating}★ from ${site.reviewCount}+ Google reviews`].map((t) => (
               <li key={t} className="flex items-center gap-3 text-[15px] font-medium text-ink">
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-forest text-white"><Icon name="check" size={14} /></span>{t}
               </li>
@@ -54,7 +55,7 @@ export function DoctorIntro() {
           </ul>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/book-appointment" className="btn-primary">Book a consultation</Link>
-            <Link href="/dentists" className="btn-outline">Meet the team</Link>
+            <Link href={dentistHref(d.slug)} className="btn-outline">View profile</Link>
           </div>
         </div>
       </div>
@@ -65,7 +66,7 @@ export function DoctorIntro() {
 /* ── Three promises ── */
 export function Promises() {
   const items = [
-    { icon: "award", title: "Treatment by Specialists", text: "Implants and smile design by Dr. Bindra; skin and laser care by Dr. Sukhmani." },
+    { icon: "award", title: "Treatment by Specialists", text: "Implants & cosmetic dentistry by Dr. Himanshu Bindra; pediatric dentistry & cosmetology by Dr. Sukhmani Bindra." },
     { icon: "heart", title: "Painless Treatment", text: "Gentle technique, proper anaesthesia and a team that stops the moment you need a break." },
     { icon: "sparkle", title: "Modern Technology", text: "Newly designed treatment suites, a dedicated implant room and a separate cosmetology wing." },
   ];
@@ -196,16 +197,19 @@ export function TrustedClinic() {
           </p>
           <ul className="mt-7 grid gap-4 sm:grid-cols-2">
             {dentists.map((d) => (
-              <li key={d.name} className="flex items-center gap-4 rounded-xl border border-line bg-stone p-4">
-                {d.photo ? (
-                  <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full ring-2 ring-gold/60"><Image src={d.photo} alt={d.name} fill sizes="64px" className="object-cover" /></span>
-                ) : (
-                  <span className="grid h-16 w-16 place-items-center rounded-full bg-forest font-serif text-xl text-white">{initials(d.name)}</span>
-                )}
-                <span>
-                  <span className="block font-serif text-lg font-semibold text-forest">{d.name}</span>
-                  <span className="block text-[13px] text-muted">{d.role}</span>
-                </span>
+              <li key={d.slug}>
+                <Link href={dentistHref(d.slug)} className="flex items-center gap-4 rounded-xl border border-line bg-stone p-4 transition hover:border-forest">
+                  {d.photo ? (
+                    <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full ring-2 ring-gold/60"><Image src={d.photo} alt={`${d.name}, ${d.qualifications}`} fill sizes="64px" className="object-cover" /></span>
+                  ) : (
+                    <span className="grid h-16 w-16 place-items-center rounded-full bg-forest font-serif text-xl text-white">{initials(d.name)}</span>
+                  )}
+                  <span>
+                    <span className="block font-serif text-lg font-semibold text-forest">{d.name}, {d.qualifications}</span>
+                    <span className="block text-[13px] text-muted">{d.role}</span>
+                    <span className="num mt-0.5 block text-[11.5px] text-muted">Reg. No. {d.registrationNumber}</span>
+                  </span>
+                </Link>
               </li>
             ))}
           </ul>

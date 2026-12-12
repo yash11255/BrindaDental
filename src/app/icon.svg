@@ -1,5 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#C6473A"/>
-  <path fill="#fff" d="M22.5 13c-5.6 0-9.5 4.4-9.5 10.4 0 5.2 2.1 8.6 3.3 13.4 1.2 4.9 1.6 15.2 6.2 15.2 3.4 0 3.5-8.8 5.6-12 1.3-1.9 4.5-1.9 5.8 0 2.1 3.2 2.2 12 5.6 12 4.6 0 5-10.3 6.2-15.2 1.2-4.8 3.3-8.2 3.3-13.4C49 17.4 45.1 13 39.5 13c-3.9 0-5.7 2.1-7.5 2.1S26.4 13 22.5 13Z"/>
-  <path fill="none" stroke="#C6473A" stroke-width="2.4" stroke-linecap="round" d="M24 21.5c2.3-1.6 5.1-1.2 8 .3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bd-wine" x1="8" y1="4" x2="56" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#9e2a4b"/>
+      <stop offset="55%" stop-color="#8e2442"/>
+      <stop offset="100%" stop-color="#61142b"/>
+    </linearGradient>
+    <linearGradient id="bd-gold" x1="12" y1="8" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f3dbb2"/>
+      <stop offset="50%" stop-color="#d9b27a"/>
+      <stop offset="100%" stop-color="#b8925a"/>
+    </linearGradient>
+  </defs>
+  <!-- Deep Burgundy Wine rounded tile -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="14.5" fill="url(#bd-wine)" stroke="#b8925a" stroke-opacity="0.55" stroke-width="1.6"/>
+  <!-- Signature champagne-gold architectural arch hairline (mirrors LogoMark) -->
+  <path d="M9.5 55V31C9.5 18.6 19.6 8.5 32 8.5S54.5 18.6 54.5 31V55" stroke="url(#bd-gold)" stroke-width="1.8" stroke-linecap="round" opacity="0.9"/>
+  <!-- Sculpted pure white tooth centered in the arch -->
+  <path fill="#FFFFFF" d="M23.8 20.4c-4.5 0-7.8 3.6-7.8 8.6 0 4.3 1.7 7.1 2.8 11.1 1.0 4.0 1.4 12.4 5.2 12.4 2.8 0 2.9-7.2 4.6-9.8 1.0-1.6 3.7-1.6 4.8 0 1.7 2.6 1.8 9.8 4.6 9.8 3.8 0 4.2-8.4 5.2-12.4 1.1-4.0 2.8-6.8 2.8-11.1 0-5.0-3.3-8.6-7.8-8.6-3.3 0-4.8 1.7-6.2 1.7s-2.9-1.7-6.2-1.7Z"/>
+  <!-- Subtle enamel glint -->
+  <path d="M22.8 27.0c2.0-1.3 4.5-1.0 6.8.2" stroke="#8e2442" stroke-opacity="0.28" stroke-width="2.0" stroke-linecap="round"/>
+  <!-- Wine knockout behind sparkle so the gold star floats cleanly above the arch corner -->
+  <circle cx="49.5" cy="14.5" r="7.2" fill="#8e2442"/>
+  <!-- Signature champagne-gold 4-point sparkle (Cosmetology wing) -->
+  <path fill="url(#bd-gold)" d="M49.5 8.5l1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5 1.5-4.5Z"/>
 </svg>

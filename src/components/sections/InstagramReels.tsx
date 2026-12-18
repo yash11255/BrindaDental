@@ -1,167 +1,364 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
-import { cosmetologyInstagram, images, instagram, instagramEmbed, videos } from "@/lib/site";
+import {
+  cosmetologyInstagram,
+  instagram,
+  instagramEmbed,
+  instagramReels,
+  type InstagramReelItem,
+} from "@/lib/site";
 import { InstagramIcon } from "@/components/Icon";
 
-/** Clinic video in a phone-shaped card. Muted preview plays on hover/when tapped; tap again for sound. */
-function VideoTile({ src, poster, title }: { src: string; poster: string; title: string }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [sound, setSound] = useState(false);
-  const toggle = () => {
-    const v = ref.current;
-    if (!v) return;
-    if (!playing) { v.play(); setPlaying(true); }
-    else if (!sound) { v.muted = false; setSound(true); }
-    else { v.pause(); v.muted = true; setPlaying(false); setSound(false); }
-  };
-  return (
+/**
+ * Chromeless Instagram Reel modal.
+ *
+ * Instagram's official `/reel/<id>/embed/` document always lays out as:
+ *   - Top profile header (.Header): 54px fixed
+ *   - 4:5 media frame (.Content): width * 1.25 tall, containing a 9:16 video
+ *     centered with 14.84375% pillarbox on each side (visible video width = 0.703125 * iframeWidth)
+ *   - Bottom chrome (.HoverCard + .Feedback + .SocialProof + .Footer): 154px fixed
+ *
+ * Framing the iframe at width = 142.2222% (1 / 0.703125), height = calc(100% + 208px),
+ * top = -54px, left = 50% (-50% translateX) inside a 9:16 overflow-hidden viewport
+ * hides the Instagram header, like/comment/share/save buttons, comments box, and black sidebars,
+ * leaving only the clean 9:16 video player visible.
+ */
+function ReelModal({
+  reels,
+  activeIndex,
+  onClose,
+  onChange,
+}: {
+  reels: InstagramReelItem[];
+  activeIndex: number;
+  onClose: () => void;
+  onChange: (nextIndex: number) => void;
+}) {
+  const reel = reels[activeIndex];
+  const embedSrc = instagramEmbed(reel.url);
+  const [iframeLoaded, setIframeLoaded] = useState(false);
+
+  const prev = useCallback(() => {
+    onChange((activeIndex - 1 + reels.length) % reels.length);
+  }, [activeIndex, onChange, reels.length]);
+
+  const next = useCallback(() => {
+    onChange((activeIndex + 1) % reels.length);
+  }, [activeIndex, onChange, reels.length]);
+
+  useEffect(() => {
+    setIframeLoaded(false);
+  }, [reel.id]);
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      else if (e.key === "ArrowLeft") prev();
+      else if (e.key === "ArrowRight") next();
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [onClose, prev, next]);
+
+  return createPortal(
     <div
-      className="lift group relative block aspect-[9/16] w-[215px] overflow-hidden rounded-[22px] bg-ink sm:w-[232px] xl:w-full"
-      onMouseEnter={() => { if (!playing) ref.current?.play(); }}
-      onMouseLeave={() => { if (!playing) ref.current?.pause(); }}
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${reel.title} — Instagram Reel by @${reel.handle}`}
+      className="fixed inset-0 z-[9999] flex flex-col items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+      onClick={onClose}
     >
-      <video ref={ref} src={src} poster={poster} muted loop playsInline preload="metadata" className="absolute inset-0 h-full w-full object-cover" />
-      <div aria-hidden className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-dark/85 via-wine-dark/20 to-wine-dark/15" />
-      <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-clay px-2.5 py-1 text-[11px] font-semibold text-white">● Clinic video</span>
-      <button
-        type="button"
-        onClick={toggle}
-        aria-label={!playing ? `Play: ${title}` : !sound ? "Turn sound on" : "Pause"}
-        className="absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-ink shadow-lg transition-transform duration-300 hover:scale-110 sm:h-14 sm:w-14 xl:h-12 xl:w-12"
+      <div
+        className="relative flex flex-col items-center"
+        onClick={(e) => e.stopPropagation()}
       >
-        {!playing ? <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5"><path d="M8 5v14l11-7z" /></svg>
-          : !sound ? <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M11 5 6 9H3v6h3l5 4V5Zm5.5 3.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12" /></svg>
-          : <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h4v14H7zM13 5h4v14h-4z" /></svg>}
-      </button>
-      <span className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
-        <span className="block font-serif text-[16px] leading-snug text-paper xl:text-[15px]">{title}</span>
-        <span className="mt-1 block text-xs text-paper/75">{!playing ? "Tap to play" : !sound ? "Tap for sound" : "Tap to pause"}</span>
-      </span>
-    </div>
+        {/* Minimal top bar above the video frame */}
+        <div
+          className="mb-2.5 flex items-center justify-between gap-3 px-0.5 text-white"
+          style={{
+            width: "min(340px, calc((100dvh - 155px) * 9 / 16), calc(100vw - 32px))",
+          }}
+        >
+          <a
+            href={reel.profileUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex min-w-0 items-center gap-1.5 text-[12px] font-medium text-white/85 transition-colors hover:text-white"
+          >
+            <InstagramIcon size={14} className="shrink-0 text-gold" />
+            <span className="truncate">@{reel.handle}</span>
+          </a>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="text-[11px] tabular-nums text-white/55">
+              {activeIndex + 1} / {reels.length}
+            </span>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close reel"
+              className="grid h-8 w-8 place-items-center rounded-full bg-white/15 text-white transition-colors hover:bg-white/25"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+                <path d="M18 6 6 18M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        {/* Video stage + side prev/next arrows on desktop */}
+        <div className="relative flex items-center">
+          <button
+            type="button"
+            onClick={prev}
+            aria-label="Previous reel"
+            className="mr-4 hidden h-11 w-11 shrink-0 place-items-center rounded-full bg-white/12 text-white backdrop-blur-sm transition-colors hover:bg-white/25 sm:grid"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m15 18-6-6 6-6" />
+            </svg>
+          </button>
+
+          {/* Pure 9:16 cropped Instagram embed container — only the video is visible */}
+          <div
+            className="relative overflow-hidden rounded-[22px] bg-black shadow-2xl ring-1 ring-white/15"
+            style={{
+              width: "min(340px, calc((100dvh - 155px) * 9 / 16), calc(100vw - 32px))",
+              aspectRatio: "9 / 16",
+            }}
+          >
+            {/* Poster + spinner behind the iframe while loading */}
+            <Image
+              src={reel.poster}
+              alt=""
+              fill
+              sizes="340px"
+              className={`object-cover transition-opacity duration-300 ${iframeLoaded ? "opacity-0" : "opacity-60"}`}
+            />
+            {!iframeLoaded && (
+              <div className="pointer-events-none absolute inset-0 grid place-items-center bg-black/35">
+                <span className="h-9 w-9 animate-spin rounded-full border-2 border-white/25 border-t-white" />
+              </div>
+            )}
+
+            {embedSrc && (
+              <iframe
+                key={reel.id}
+                src={embedSrc}
+                title={`${reel.title} — Reel by @${reel.handle}`}
+                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture"
+                allowFullScreen
+                scrolling="no"
+                onLoad={() => setIframeLoaded(true)}
+                style={{
+                  position: "absolute",
+                  top: "-56px",
+                  left: "50%",
+                  transform: "translateX(-50%)",
+                  width: "calc(142.2222% + 6px)",
+                  height: "calc(100% + 220px)",
+                  border: 0,
+                  background: "#000",
+                }}
+                className={`transition-opacity duration-300 ${iframeLoaded ? "opacity-100" : "opacity-0"}`}
+              />
+            )}
+          </div>
+
+          <button
+            type="button"
+            onClick={next}
+            aria-label="Next reel"
+            className="ml-4 hidden h-11 w-11 shrink-0 place-items-center rounded-full bg-white/12 text-white backdrop-blur-sm transition-colors hover:bg-white/25 sm:grid"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="m9 18 6-6-6-6" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Compact caption + mobile prev/next controls below video */}
+        <div
+          className="mt-3 flex items-center justify-between gap-2 px-0.5 text-white"
+          style={{
+            width: "min(340px, calc((100dvh - 155px) * 9 / 16), calc(100vw - 32px))",
+          }}
+        >
+          <div className="min-w-0">
+            <p className="truncate font-serif text-[15px] leading-snug text-white">{reel.title}</p>
+            <a
+              href={reel.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-0.5 inline-block text-[11px] text-white/60 transition-colors hover:text-white"
+            >
+              Open on Instagram ↗
+            </a>
+          </div>
+          <div className="flex shrink-0 items-center gap-1.5 sm:hidden">
+            <button
+              type="button"
+              onClick={prev}
+              aria-label="Previous reel"
+              className="grid h-9 w-9 place-items-center rounded-full bg-white/15 text-white"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              onClick={next}
+              aria-label="Next reel"
+              className="grid h-9 w-9 place-items-center rounded-full bg-white/15 text-white"
+            >
+              →
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>,
+    document.body
   );
 }
 
-/** Reels strip shown right under the hero. Each reel is Instagram's official iframe embed (lazy-loaded).
- *  Desktop (xl+): centered 6-column row aligned with container-x.
- *  Mobile / tablet: swipeable, snap-scrolling row with safe left/right padding and no left-edge clipping. */
+/**
+ * "See the clinic in motion." Instagram Reels strip.
+ * Shows crisp 9:16 cover posters from @implantologist_drbindra and @dr.cosmetologist_sukhmani.
+ * Clicking any card opens a clean video-only popup playing the official Instagram Reel embed
+ * with Instagram's header and like/comment/share chrome hidden.
+ */
 export default function InstagramReels() {
-  const embeds = instagram.reels.map(instagramEmbed).filter((u): u is string => !!u);
   const track = useRef<HTMLDivElement>(null);
-  const [loaded, setLoaded] = useState<Record<number, boolean>>({});
+  const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [mounted, setMounted] = useState(false);
 
-  const scroll = (dir: 1 | -1) => track.current?.scrollBy({ left: dir * 340, behavior: "smooth" });
+  useEffect(() => setMounted(true), []);
 
-  const header = (
-    <div className="flex flex-wrap items-end justify-between gap-4">
-      <div>
-        <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-medium tracking-[0.12em] text-gold">
-          <InstagramIcon size={14} className="shrink-0" />
-          <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="hover:underline">@{instagram.handle}</a>
-          <span aria-hidden className="text-gold/50">·</span>
-          <a href={cosmetologyInstagram.url} target="_blank" rel="noopener noreferrer" className="hover:underline">@{cosmetologyInstagram.handle}</a>
-        </p>
-        <h2 className="h2 mt-3">See the clinic in motion.</h2>
-      </div>
-      <div className="flex flex-wrap items-center gap-2.5">
-        {embeds.length > 2 && (
-          <>
-            <button onClick={() => scroll(-1)} aria-label="Previous reels" className="hidden h-11 w-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink/50 hover:bg-white md:grid">←</button>
-            <button onClick={() => scroll(1)} aria-label="Next reels" className="hidden h-11 w-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink/50 hover:bg-white md:grid">→</button>
-          </>
-        )}
-        <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="btn-outline !px-5 text-[14px]">
-          <InstagramIcon size={16} /> Dental Instagram
-        </a>
-        <a href={cosmetologyInstagram.url} target="_blank" rel="noopener noreferrer" className="btn-outline !px-5 text-[14px]">
-          <InstagramIcon size={16} /> Cosmetology Instagram
-        </a>
-      </div>
-    </div>
-  );
-
-  if (!embeds.length) {
-    // Preview tiles until real reel links are added in site.ts — each opens the matching Instagram profile.
-    const previews = [
-      { img: images.implantRoom, title: "Our implant suite", url: instagram.url },
-      { img: images.facial, title: "The cosmetology wing", url: cosmetologyInstagram.url },
-      { img: images.teamWide, title: "Meet the team", url: instagram.url },
-      { img: images.reception, title: "Welcome to the clinic", url: instagram.url },
-    ];
-    return (
-      <section className="bg-paper py-12 md:py-14" aria-label="Instagram">
-        <div className="container-x">{header}</div>
-        <div className="no-scrollbar mt-8 snap-x snap-mandatory scroll-px-5 overflow-x-auto pb-2 sm:scroll-px-8 xl:overflow-visible">
-          <ul
-            className="mx-auto flex w-max gap-4 px-5 sm:px-8 xl:grid xl:w-full xl:max-w-[1240px] xl:grid-cols-6 xl:px-8"
-          >
-            <li className="shrink-0 snap-start xl:min-w-0"><VideoTile {...videos.patient} /></li>
-            <li className="shrink-0 snap-start xl:min-w-0"><VideoTile {...videos.intro} title="Precision. Confidence. Your smile." /></li>
-            {previews.map((v) => (
-              <li key={v.title} className="shrink-0 snap-start xl:min-w-0">
-                <a
-                  href={v.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${v.title} — watch on Instagram`}
-                  className="lift group relative block aspect-[9/16] w-[215px] overflow-hidden rounded-[22px] bg-ink sm:w-[232px] xl:w-full"
-                >
-                  <Image
-                    src={v.img.src}
-                    alt=""
-                    fill
-                    sizes="(min-width: 1280px) 190px, 232px"
-                    className="object-cover opacity-95 transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-wine-dark/85 via-wine-dark/20 to-wine-dark/15" />
-                  <span className="absolute left-3 top-3 flex items-center gap-1.5 rounded-full bg-ink/55 px-2.5 py-1 text-[11px] font-medium text-paper backdrop-blur-sm">
-                    <InstagramIcon size={12} /> Reel
-                  </span>
-                  <span aria-hidden className="absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper/90 text-ink shadow-lg transition-transform duration-300 group-hover:scale-110 sm:h-14 sm:w-14 xl:h-12 xl:w-12">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5"><path d="M8 5v14l11-7z" /></svg>
-                  </span>
-                  <span className="absolute inset-x-0 bottom-0 p-4">
-                    <span className="block font-serif text-[16px] leading-snug text-paper xl:text-[15px]">{v.title}</span>
-                    <span className="mt-1 block text-xs text-paper/75">Watch on Instagram →</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-    );
-  }
+  const scroll = (dir: 1 | -1) =>
+    track.current?.scrollBy({ left: dir * 280, behavior: "smooth" });
 
   return (
     <section className="bg-paper py-12 md:py-14" aria-labelledby="ig-h">
       <div className="container-x">
-        <span id="ig-h" className="sr-only">Instagram reels</span>
-        {header}
+        <div className="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[12px] font-medium tracking-[0.12em] text-gold">
+              <InstagramIcon size={14} className="shrink-0" />
+              <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                @{instagram.handle}
+              </a>
+              <span aria-hidden className="text-gold/50">·</span>
+              <a href={cosmetologyInstagram.url} target="_blank" rel="noopener noreferrer" className="hover:underline">
+                @{cosmetologyInstagram.handle}
+              </a>
+            </p>
+            <h2 id="ig-h" className="h2 mt-3">See the clinic in motion.</h2>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => scroll(-1)}
+              aria-label="Scroll reels left"
+              className="hidden h-10 w-10 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink/50 hover:bg-white md:grid xl:hidden"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              onClick={() => scroll(1)}
+              aria-label="Scroll reels right"
+              className="hidden h-10 w-10 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink/50 hover:bg-white md:grid xl:hidden"
+            >
+              →
+            </button>
+            <a href={instagram.url} target="_blank" rel="noopener noreferrer" className="btn-outline !px-5 text-[14px]">
+              <InstagramIcon size={16} /> Dental Instagram
+            </a>
+            <a href={cosmetologyInstagram.url} target="_blank" rel="noopener noreferrer" className="btn-outline !px-5 text-[14px]">
+              <InstagramIcon size={16} /> Cosmetology Instagram
+            </a>
+          </div>
+        </div>
       </div>
-      <div ref={track} className="no-scrollbar mt-8 snap-x snap-mandatory scroll-px-5 overflow-x-auto scroll-smooth pb-2 sm:scroll-px-8">
-        <ul className="mx-auto flex w-max gap-4 px-5 sm:px-8">
-          {embeds.map((src, i) => (
-            <li key={src} className="relative w-[280px] shrink-0 snap-start overflow-hidden rounded-[22px] bg-white ring-1 ring-line sm:w-[320px]">
-              {!loaded[i] && (
-                <div aria-hidden className="absolute inset-0 animate-pulse bg-sand" />
-              )}
-              <iframe
-                src={src}
-                title={`Instagram reel ${i + 1} from @${instagram.handle}`}
-                loading="lazy"
-                allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
-                allowFullScreen
-                scrolling="no"
-                onLoad={() => setLoaded((l) => ({ ...l, [i]: true }))}
-                className="relative block h-[560px] w-full border-0 sm:h-[620px]"
-              />
+
+      <div
+        ref={track}
+        className="no-scrollbar mt-8 snap-x snap-mandatory scroll-px-5 overflow-x-auto scroll-smooth pb-2 sm:scroll-px-8 xl:overflow-visible"
+      >
+        <ul className="mx-auto flex w-max gap-4 px-5 sm:px-8 xl:grid xl:w-full xl:max-w-[1240px] xl:grid-cols-6 xl:px-8">
+          {instagramReels.map((reel, i) => (
+            <li key={reel.id} className="shrink-0 snap-start xl:min-w-0">
+              <button
+                type="button"
+                onClick={() => setActiveIndex(i)}
+                aria-label={`Play reel: ${reel.title} by @${reel.handle}`}
+                className="lift group relative block aspect-[9/16] w-[215px] cursor-pointer overflow-hidden rounded-[22px] bg-ink text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 sm:w-[232px] xl:w-full"
+              >
+                <Image
+                  src={reel.poster}
+                  alt={reel.title}
+                  fill
+                  sizes="(min-width: 1280px) 260px, 320px"
+                  className="object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden
+                  className="pointer-events-none absolute inset-0 bg-gradient-to-t from-wine-dark/95 via-wine-dark/45 via-35% to-wine-dark/15"
+                />
+
+                {/* Top badges: department + duration */}
+                <span
+                  className={`absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-medium text-paper backdrop-blur-sm ${
+                    reel.department === "Dental" ? "bg-clay/90" : "bg-ink/65"
+                  }`}
+                >
+                  <InstagramIcon size={11} />
+                  {reel.department}
+                </span>
+                <span className="absolute right-3 top-3 rounded-full bg-black/55 px-2 py-0.5 text-[10px] font-medium tabular-nums text-white/90 backdrop-blur-sm">
+                  {reel.duration}
+                </span>
+
+                {/* Centered play circle */}
+                <span
+                  aria-hidden
+                  className="absolute left-1/2 top-1/2 grid h-12 w-12 -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full bg-paper/92 text-ink shadow-lg transition-transform duration-300 group-hover:scale-110 sm:h-14 sm:w-14 xl:h-12 xl:w-12"
+                >
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" className="ml-0.5">
+                    <path d="M8 5v14l11-7z" />
+                  </svg>
+                </span>
+
+                {/* Bottom title + account handle */}
+                <span className="pointer-events-none absolute inset-x-0 bottom-0 p-4">
+                  <span className="block font-serif text-[16px] leading-snug text-paper xl:text-[15px]">
+                    {reel.title}
+                  </span>
+                  <span className="mt-1 block truncate text-[11px] text-paper/75">
+                    @{reel.handle}
+                  </span>
+                </span>
+              </button>
             </li>
           ))}
         </ul>
       </div>
+
+      {mounted && activeIndex !== null && (
+        <ReelModal
+          reels={instagramReels}
+          activeIndex={activeIndex}
+          onClose={() => setActiveIndex(null)}
+          onChange={setActiveIndex}
+        />
+      )}
     </section>
   );
 }

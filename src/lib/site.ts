@@ -306,19 +306,91 @@ export const bookingWhatsappLink = (d: BookingDetails) =>
   );
 
 // ── Instagram ──
-// Paste reel/post links from https://www.instagram.com/implantologist_drbindra below
-// (open a reel → ⋯ → "Copy link"). They're shown via Instagram's official embed — nothing is re-hosted.
-export const instagram = {
-  handle: "implantologist_drbindra",
-  url: "https://www.instagram.com/implantologist_drbindra",
-  reels: [
-    // "https://www.instagram.com/reel/XXXXXXXXXXX/",
-  ] as string[],
+// Verified latest publicly embeddable Reels from both clinic accounts.
+// Cover posters are stored locally in /public/images/reels/ (Instagram CDN URLs expire).
+export type InstagramReelItem = {
+  id: string;
+  url: string;
+  handle: string;
+  profileUrl: string;
+  department: "Dental" | "Cosmetology";
+  title: string;
+  duration: string;
+  poster: string;
 };
 
 export const cosmetologyInstagram = {
   handle: "dr.cosmetologist_sukhmani",
   url: "https://www.instagram.com/dr.cosmetologist_sukhmani",
+};
+
+export const instagramReels: InstagramReelItem[] = [
+  {
+    id: "Dg0HIwSpfyn",
+    url: "https://www.instagram.com/reel/Dg0HIwSpfyn/",
+    handle: "dr.cosmetologist_sukhmani",
+    profileUrl: cosmetologyInstagram.url,
+    department: "Cosmetology",
+    title: "HydraFacial Skin Glow Explained",
+    duration: "0:45",
+    poster: "/images/reels/Dg0HIwSpfyn.jpg",
+  },
+  {
+    id: "DfJQ6zFNqup",
+    url: "https://www.instagram.com/reel/DfJQ6zFNqup/",
+    handle: "implantologist_drbindra",
+    profileUrl: "https://www.instagram.com/implantologist_drbindra",
+    department: "Dental",
+    title: "3D Digital Implant Planning",
+    duration: "0:27",
+    poster: "/images/reels/DfJQ6zFNqup.jpg",
+  },
+  {
+    id: "De_IlkbC4-R",
+    url: "https://www.instagram.com/reel/De_IlkbC4-R/",
+    handle: "dr.cosmetologist_sukhmani",
+    profileUrl: cosmetologyInstagram.url,
+    department: "Cosmetology",
+    title: "Real Skincare Patient Story",
+    duration: "0:32",
+    poster: "/images/reels/De_IlkbC4-R.jpg",
+  },
+  {
+    id: "DaHX1urNh40",
+    url: "https://www.instagram.com/reel/DaHX1urNh40/",
+    handle: "implantologist_drbindra",
+    profileUrl: "https://www.instagram.com/implantologist_drbindra",
+    department: "Dental",
+    title: "Digital Scan Implant Lab Work",
+    duration: "0:45",
+    poster: "/images/reels/DaHX1urNh40.jpg",
+  },
+  {
+    id: "DeYxJmAPWDT",
+    url: "https://www.instagram.com/reel/DeYxJmAPWDT/",
+    handle: "dr.cosmetologist_sukhmani",
+    profileUrl: cosmetologyInstagram.url,
+    department: "Cosmetology",
+    title: "11 Years & New Clinic Tour",
+    duration: "1:24",
+    poster: "/images/reels/DeYxJmAPWDT.jpg",
+  },
+  {
+    id: "Det3dpSNTa9",
+    url: "https://www.instagram.com/reel/Det3dpSNTa9/",
+    handle: "implantologist_drbindra",
+    profileUrl: "https://www.instagram.com/implantologist_drbindra",
+    department: "Dental",
+    title: "Inside Our Clinic & Team",
+    duration: "0:21",
+    poster: "/images/reels/Det3dpSNTa9.jpg",
+  },
+];
+
+export const instagram = {
+  handle: "implantologist_drbindra",
+  url: "https://www.instagram.com/implantologist_drbindra",
+  reels: instagramReels.map((r) => r.url),
 };
 
 /** Turns any reel/post URL into its embed URL; returns null for anything that isn't an Instagram post. */

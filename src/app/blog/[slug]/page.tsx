@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PortableArticle } from "@/components/blog/PortableArticle";
+import BlogLeadPopup from "@/components/blog/BlogLeadPopup";
 import { CtaBand, Faq } from "@/components/ui";
 import { site } from "@/lib/site";
 import { CLINIC_ID, dentistSchemaId, matchDentistByName } from "@/lib/schema";
@@ -315,6 +316,7 @@ export default async function BlogPostPage({ params }: Props) {
       )}
 
       <CtaBand />
+      <BlogLeadPopup postTitle={post.title} />
     </>
   );
 }

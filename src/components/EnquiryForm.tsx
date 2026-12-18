@@ -4,12 +4,12 @@ import { useRef, useState, type FormEvent } from "react";
 import { bookingWhatsappLink } from "@/lib/site";
 
 const reasons = [
-  { v: "Check-up & cleaning", hint: "Nothing hurts" },
+  { v: "Dental implants", hint: "With Dr. Himanshu Bindra" },
+  { v: "Clear aligners", hint: "With Dr. Himanshu Bindra" },
+  { v: "CBCT 3D dental scan", hint: "3D imaging & diagnostics" },
+  { v: "Check-up / general dental", hint: "Routine, RCT or whitening" },
   { v: "Pain or urgent problem", hint: "Same-day if possible" },
-  { v: "Smile / cosmetic", hint: "Whitening, smile design" },
-  { v: "Missing tooth / implant", hint: "Consultation" },
-  { v: "Root canal", hint: "Sensitivity, deep decay" },
-  { v: "Facial aesthetics", hint: "With Dr. Sukhmani" },
+  { v: "Facial aesthetics / kids", hint: "With Dr. Sukhmani Bindra" },
 ];
 const windows = [
   { v: "Morning", t: "9 – 12" },

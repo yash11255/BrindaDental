@@ -117,7 +117,7 @@ export function WhyTrust() {
   const points = [
     { icon: "shield", title: "Sterilised, every time", text: "Instruments autoclaved and opened from sealed pouches in front of you. [confirm process]" },
     { icon: "wallet", title: "Transparent pricing", text: "A written, itemised estimate before any treatment begins — no surprises." },
-    { icon: "award", title: "Experienced specialists", text: "Implants and cosmetic dentistry by Dr. Himanshu Bindra; pediatric dentistry and cosmetology by Dr. Sukhmani Bindra." },
+    { icon: "award", title: "Experienced specialists", text: "Dental implants, clear aligners & CBCT by Dr. Himanshu Bindra; pediatric dentistry & cosmetology by Dr. Sukhmani Bindra." },
     { icon: "heart", title: "Gentle, unhurried care", text: "We explain before we examine, numb properly, and stop when you raise your hand." },
   ];
   return (

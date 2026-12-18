@@ -1,8 +1,8 @@
 // Treatment content for every internal service page.
 // Clinic-specific claims marked [confirm] must be checked with the clinic before publishing.
 
-export type Category = "Implants" | "Cosmetic" | "General" | "Aesthetics";
-export type ImageKey = "clinic" | "chair" | "checkup" | "smile" | "implant" | "rootCanal" | "facial" | "implantRoom" | "implantRoom2" | "cosmetologyBed" | "whitening" | "aligner";
+export type Category = "Implants" | "Diagnostics" | "Cosmetic" | "General" | "Aesthetics";
+export type ImageKey = "clinic" | "chair" | "checkup" | "smile" | "implant" | "rootCanal" | "facial" | "implantRoom" | "implantRoom2" | "implantModels" | "cosmetologyBed" | "whitening" | "aligner";
 
 export type Service = {
   slug: string;
@@ -35,7 +35,7 @@ export const services: Service[] = [
     short: "Single-tooth & full-arch solutions",
     tagline: "A fixed tooth that looks, feels and chews like your own.",
     intro:
-      "A dental implant replaces a missing tooth root with a small titanium post, topped with a natural-looking crown. At the Dr. Bindra Institute for Dental Implants, every case is planned from X-rays and a scan, and placed by Dr. Bindra himself.",
+      "A dental implant replaces a missing tooth root with a small titanium post, topped with a natural-looking crown. At the Dr. Bindra Institute for Dental Implants, every case is planned using 3D CBCT imaging and digital scanning, and placed personally by Dr. Himanshu Bindra (BDS, MS Dental Implantology).",
     facts: [
       { label: "Chair time", value: "60–90 min" },
       { label: "Visits", value: "3–4" },
@@ -54,7 +54,7 @@ export const services: Service[] = [
       { title: "Leaves other teeth alone", text: "Unlike a bridge, neighbouring healthy teeth don't need to be cut down." },
     ],
     process: [
-      { title: "Consultation & scan", text: "We examine the area, take X-rays and check bone height so we know an implant will hold." },
+      { title: "Consultation & 3D CBCT scan", text: "We examine the area and take an in-house 3D CBCT scan to measure jawbone height, density, and nerve pathways with millimetre accuracy." },
       { title: "Implant placement", text: "Under local anaesthesia, the titanium post is placed in the jaw. Most patients describe pressure, not pain." },
       { title: "Healing period", text: "Over 8–12 weeks the bone bonds to the implant. A temporary tooth can fill the gap meanwhile." },
       { title: "Crown fitting", text: "A custom crown, shade-matched to your teeth, is fixed on top. You leave with a complete smile." },
@@ -83,7 +83,114 @@ export const services: Service[] = [
       { q: "Am I too old for an implant?", a: "Age itself isn't a barrier. What matters is general health and enough jawbone, which we check at the consultation." },
       { q: "How long does the full treatment take?", a: "Usually around three months, allowing the implant to bond with the bone before the crown is fitted. You'll get a personal timeline." },
       { q: "How much do dental implants cost in Ambala?", a: "Cost depends on the number of implants and whether bone grafting is needed. You'll receive a written, itemised estimate after the consultation." },
-      { q: "What if I don't have enough bone?", a: "Bone grafting can often rebuild the area first. We'll explain whether it's needed after reviewing your X-rays." },
+      { q: "What if I don't have enough bone?", a: "Bone grafting can often rebuild the area first. We'll explain whether it's needed after reviewing your 3D CBCT scan." },
+    ],
+  },
+
+  /* ───────────── Clear aligners ───────────── */
+  {
+    slug: "clear-aligners",
+    name: "Clear Aligners",
+    icon: "🔲",
+    category: "Cosmetic",
+    image: "aligner",
+    short: "Nearly invisible teeth straightening",
+    tagline: "Straighter teeth without metal brackets — planned digitally from a 3D scan.",
+    intro:
+      "Clear aligners are a series of thin, custom-made removable trays that gently guide teeth into alignment. Planned and overseen by Dr. Himanshu Bindra (BDS, MS Dental Implantology) using 3D digital scanning and CBCT evaluation where needed, they are nearly invisible and come out for eating and brushing.",
+    facts: [
+      { label: "Consultation", value: "45 min" },
+      { label: "Wear time", value: "20–22 hrs/day" },
+      { label: "Reviews", value: "Every 6–8 weeks" },
+      { label: "Typical course", value: "6–18 months" },
+    ],
+    signs: [
+      "Mild to moderate crowding or gaps",
+      "Teeth that have shifted since childhood braces",
+      "You want to straighten teeth discreetly at work or college",
+      "You're willing to wear trays most of the day",
+    ],
+    benefits: [
+      { title: "Nearly invisible", text: "Most people won't notice you're wearing them." },
+      { title: "Removable", text: "Take them out to eat, brush and floss — no food restrictions." },
+      { title: "Digitally previewed", text: "3D intraoral scanning lets you review your staged tooth movement before trays are fabricated." },
+    ],
+    process: [
+      { title: "Assessment", text: "Dr. Himanshu Bindra evaluates your bite, spacing, and root health to confirm aligner suitability." },
+      { title: "3D scan & digital plan", text: "A digital intraoral scan (and CBCT if indicated) maps every step of tooth movement." },
+      { title: "Wear & switch", text: "You change to a new set of trays every 1–2 weeks with periodic progress reviews." },
+      { title: "Retain", text: "Custom retainers keep teeth in their new position once active alignment finishes." },
+    ],
+    aftercare: [
+      "Wear aligners 20–22 hours a day — results depend on it",
+      "Remove them for anything other than plain water",
+      "Brush before putting trays back in",
+      "Wear retainers as advised to stop teeth drifting back",
+    ],
+    performedBy: "Dr. Himanshu Bindra",
+    faqs: [
+      { q: "Are aligners as effective as braces?", a: "For suitable mild to moderate crowding, spacing, and relapse cases, yes. Complex bite problems may need fixed orthodontics; we'll tell you honestly at the assessment." },
+      { q: "Do they hurt?", a: "Expect mild pressure for a day or two with each new set — a normal sign that teeth are moving." },
+      { q: "Can I eat with them in?", a: "No. Take them out to eat or drink anything other than plain water, then rinse or brush before putting them back." },
+    ],
+  },
+
+  /* ───────────── CBCT 3D Dental Scan ───────────── */
+  {
+    slug: "cbct-3d-scan",
+    name: "CBCT 3D Dental Scan",
+    icon: "🩻",
+    category: "Diagnostics",
+    image: "implantModels",
+    short: "3D Cone Beam CT imaging & digital planning",
+    tagline: "High-precision 3D imaging for dental implants, aligners, and accurate diagnosis.",
+    intro:
+      "CBCT (Cone Beam Computed Tomography) captures a high-resolution, low-dose 3D view of your teeth, jawbone density, nerve pathways, and sinuses in under a minute. Evaluated by Dr. Himanshu Bindra (BDS, MS Dental Implantology), 3D CBCT diagnostics provide exact measurements before dental implant placement, clear aligner planning, impacted tooth evaluation, or complex root assessments.",
+    facts: [
+      { label: "Scan time", value: "20–40 sec" },
+      { label: "Total visit", value: "15–20 min" },
+      { label: "Imaging", value: "3D Cone Beam CT" },
+      { label: "Radiation", value: "Low-dose targeted" },
+    ],
+    signs: [
+      "Planning single-tooth or full-arch dental implants and assessing jawbone volume",
+      "Evaluating root positions and bone support before clear aligner treatment",
+      "Impacted wisdom teeth positioned close to jaw nerves or sinuses",
+      "Unexplained tooth or jaw discomfort not clearly visible on standard 2D X-rays",
+    ],
+    benefits: [
+      { title: "Millimetre-accurate 3D mapping", text: "Visualises bone thickness, sinuses, and nerve canals in three dimensions rather than flat 2D projections." },
+      { title: "Safer guided implant planning", text: "Allows Dr. Himanshu Bindra to plan ideal implant size, angle, and position virtually before surgery." },
+      { title: "Fast, open & comfortable", text: "A quick upright scan with no closed tunnel — completed in seconds with low focused radiation." },
+    ],
+    process: [
+      { title: "Briefing & positioning", text: "You remove jewellery or glasses and stand or sit comfortably while the scanner aligns with the target area." },
+      { title: "3D CBCT capture", text: "The imaging arm makes one smooth 360° pass around your jaw in roughly 20–40 seconds." },
+      { title: "3D clinical review", text: "Dr. Himanshu Bindra reviews cross-sectional 3D slices with you on screen to explain bone levels and anatomy." },
+      { title: "Digital treatment plan", text: "Measurements feed directly into your implant, aligner, or restorative care blueprint." },
+    ],
+    comparison: {
+      caption: "CBCT 3D dental scan compared with standard 2D dental X-rays and hospital CT",
+      head: ["", "Dental CBCT (3D)", "Standard 2D X-ray", "Medical Hospital CT"],
+      rows: [
+        ["3D bone & nerve depth", "Yes — millimetre precision", "No (flat 2D view)", "Yes"],
+        ["Implant & aligner planning", "Gold standard", "Limited", "Rarely used for dental"],
+        ["Radiation dose", "Low, focused to jaw", "Very low", "Significantly higher"],
+        ["Scan time", "20–40 seconds", "A few seconds", "5–15 minutes"],
+      ],
+    },
+    aftercare: [
+      "No recovery time, fasting, or anaesthesia needed — return to normal activities immediately",
+      "Your 3D diagnostic findings are walked through with you right after reconstruction",
+      "Always inform the clinician if you are pregnant or suspect pregnancy before any X-ray or CBCT scan",
+      "Digital reports and treatment recommendations are provided clearly in writing",
+    ],
+    performedBy: "Dr. Himanshu Bindra",
+    faqs: [
+      { q: "What is a dental CBCT scan used for?", a: "CBCT creates a detailed 3D image of teeth, roots, jawbone, sinuses, and nerve canals. It is essential for planning dental implants accurately and evaluating complex aligner, wisdom tooth, or root cases." },
+      { q: "Is a CBCT scan safe and painless?", a: "Yes. It is completely non-invasive, open (not claustrophobic), takes under a minute, and uses a significantly lower, targeted radiation dose than a hospital medical CT scan." },
+      { q: "Why do I need CBCT before dental implants?", a: "A standard 2D X-ray cannot show jawbone width or the exact 3D distance to nerves and sinus cavities. CBCT lets Dr. Himanshu Bindra verify bone volume and plan safe, precise implant placement." },
+      { q: "How soon do I get my results?", a: "The 3D reconstruction renders within minutes, allowing immediate review and discussion during your consultation." },
     ],
   },
 
@@ -128,7 +235,7 @@ export const services: Service[] = [
       "Use a soft brush and non-abrasive toothpaste",
       "Six-monthly check-ups to keep everything in good order",
     ],
-    performedBy: "Dr. Himanshu Bindra",
+    performedBy: "Dr. Bindra Dental Care Team",
     faqs: [
       { q: "Can I see the result before treatment?", a: "Yes. We discuss and preview the planned result with you before starting, and nothing proceeds until you approve it." },
       { q: "Are veneers permanent?", a: "Veneers are long-lasting but may need replacing after many years. Some options require removing a thin layer of enamel, which we'll explain." },
@@ -177,7 +284,7 @@ export const services: Service[] = [
       "Don't skip the crown: treated back teeth can crack without one",
       "Contact us if swelling increases or pain worsens after 3 days",
     ],
-    performedBy: "Dr. Himanshu Bindra",
+    performedBy: "Dr. Bindra Dental Care Team",
     faqs: [
       { q: "Is root canal treatment painful?", a: "It's performed under local anaesthesia and most patients feel little more than during a regular filling. The pain you had before usually goes." },
       { q: "How many visits are needed?", a: "Often one to two visits, depending on the tooth and the level of infection." },
@@ -225,7 +332,7 @@ export const services: Service[] = [
       "Use a sensitivity toothpaste if needed",
       "Touch-up sessions can maintain the shade",
     ],
-    performedBy: "Dr. Himanshu Bindra",
+    performedBy: "Dr. Bindra Dental Care Team",
     faqs: [
       { q: "How long does whitening last?", a: "Results can last from several months to a couple of years, depending on diet and habits." },
       { q: "Will it make my teeth sensitive?", a: "Some temporary sensitivity is possible; it usually settles within a day or two." },
@@ -273,7 +380,7 @@ export const services: Service[] = [
       "Clean between teeth daily — floss or interdental brushes",
       "Book your next check-up in six months",
     ],
-    performedBy: "Dr. Himanshu Bindra & team",
+    performedBy: "Dr. Bindra Dental Care Team",
     faqs: [
       { q: "Does scaling damage enamel?", a: "No. Scaling removes hardened deposits from the tooth surface; it doesn't wear away enamel." },
       { q: "Why do my gums bleed during cleaning?", a: "Bleeding usually means inflamed gums from tartar build-up. It typically improves within a couple of weeks of a cleaning and good home care." },
@@ -329,54 +436,6 @@ export const services: Service[] = [
     ],
   },
 
-  /* ───────────── Clear aligners ───────────── */
-  {
-    slug: "clear-aligners",
-    name: "Clear Aligners",
-    icon: "🔲",
-    category: "Cosmetic",
-    image: "aligner",
-    short: "Nearly invisible teeth straightening",
-    tagline: "Straighter teeth without metal brackets.",
-    intro:
-      "Clear aligners are a series of thin, removable trays that move teeth gradually. They're nearly invisible, come out for eating and brushing, and suit many cases of mild to moderate crowding or spacing. [confirm offered]",
-    facts: [
-      { label: "Consultation", value: "45 min" },
-      { label: "Wear time", value: "20–22 hrs/day" },
-      { label: "Reviews", value: "Every 6–8 weeks" },
-      { label: "Typical course", value: "6–18 months" },
-    ],
-    signs: [
-      "Mild to moderate crowding or gaps",
-      "Teeth that have shifted since childhood braces",
-      "You want to straighten teeth discreetly at work or college",
-      "You're willing to wear trays most of the day",
-    ],
-    benefits: [
-      { title: "Nearly invisible", text: "Most people won't notice you're wearing them." },
-      { title: "Removable", text: "Take them out to eat, brush and floss — no food restrictions." },
-      { title: "Fewer emergencies", text: "No brackets to break or wires to poke." },
-    ],
-    process: [
-      { title: "Assessment", text: "We check whether aligners suit your case — some need fixed braces instead." },
-      { title: "Scan & plan", text: "Impressions or a scan create a step-by-step plan of tooth movement." },
-      { title: "Wear & switch", text: "You change to a new set of trays every 1–2 weeks." },
-      { title: "Retain", text: "Retainers keep teeth in their new position once treatment ends." },
-    ],
-    aftercare: [
-      "Wear aligners 20–22 hours a day — results depend on it",
-      "Remove them for anything other than water",
-      "Brush before putting trays back in",
-      "Wear retainers as advised to stop teeth drifting back",
-    ],
-    performedBy: "Dr. Himanshu Bindra",
-    faqs: [
-      { q: "Are aligners as effective as braces?", a: "For suitable mild to moderate cases, yes. Complex bite problems may still need fixed braces; we'll tell you honestly at the assessment." },
-      { q: "Do they hurt?", a: "Expect pressure for a day or two with each new set — a sign teeth are moving. It's usually mild." },
-      { q: "Can I eat with them in?", a: "No. Take them out to eat or drink anything but water, then brush before putting them back." },
-    ],
-  },
-
   /* ───────────── Emergency ───────────── */
   {
     slug: "emergency-dental-care",
@@ -418,7 +477,7 @@ export const services: Service[] = [
       "Take painkillers as directed; don't place aspirin on the gum",
       "If swelling spreads to the eye or neck, or you have trouble breathing or swallowing, go to a hospital emergency department",
     ],
-    performedBy: "Dr. Himanshu Bindra",
+    performedBy: "Dr. Bindra Dental Care Team",
     faqs: [
       { q: "Can I be seen today?", a: "Call before noon and we'll aim to see you the same day. Calling is faster than the booking form for emergencies." },
       { q: "What if it's after hours?", a: "Call or WhatsApp us and we'll advise. For severe swelling or breathing difficulty, go to the nearest hospital emergency department. [confirm after-hours policy]" },
@@ -492,4 +551,4 @@ export const getService = (slug: string) => services.find((s) => s.slug === slug
 export const serviceHref = (slug: string) => (slug === "facial-aesthetics" ? "/cosmetology" : `/services/${slug}`);
 
 /** The five headline treatments featured on the homepage mosaic. */
-export const featuredSlugs = ["dental-implants", "smile-designing", "root-canal-treatment", "teeth-whitening", "facial-aesthetics"];
+export const featuredSlugs = ["dental-implants", "clear-aligners", "cbct-3d-scan", "root-canal-treatment", "facial-aesthetics"];

@@ -15,9 +15,10 @@ const postalAddress = {
   addressCountry: site.address.country,
 };
 
-/** Full Schema.org Person node for a clinician, including BDS qualification, roles, and dental council registration. */
+/** Full Schema.org Person node for a clinician, including degrees, roles, and dental council registration. */
 export function buildDentistPersonSchema(d: DentistProfile) {
   const profileUrl = `${base}${dentistHref(d.slug)}`;
+  const degreeList = d.degrees?.length ? d.degrees : [d.qualificationFull];
   return {
     "@type": "Person",
     "@id": dentistSchemaId(d.slug),
@@ -40,11 +41,11 @@ export function buildDentistPersonSchema(d: DentistProfile) {
       value: d.registrationNumber,
     },
     hasCredential: [
-      {
+      ...degreeList.map((deg) => ({
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "degree",
-        name: d.qualificationFull,
-      },
+        name: deg,
+      })),
       {
         "@type": "EducationalOccupationalCredential",
         credentialCategory: "license",
@@ -117,7 +118,7 @@ export function buildDentistsDirectorySchema() {
         url: pageUrl,
         name: `Our Doctors | ${site.name}`,
         description:
-          "Meet Dr. Himanshu Bindra (BDS, Consultant Implantologist, Cosmetic & Aesthetic Dentist, Reg. No. HN007300) and Dr. Sukhmani Bindra (BDS, Consultant Pediatric Dentist and Cosmetologist, Reg. No. HN010057) at Dr. Bindra Dental Care Centre, Ambala Cantt.",
+          "Meet Dr. Himanshu Bindra (BDS, MS Dental Implantology, Consultant Implantologist, Cosmetic & Aesthetic Dentist, Reg. No. HN007300) and Dr. Sukhmani Bindra (BDS, Consultant Pediatric Dentist and Cosmetologist, Reg. No. HN010057) at Dr. Bindra Dental Care Centre, Ambala Cantt.",
         isPartOf: { "@id": WEBSITE_ID },
         about: { "@id": CLINIC_ID },
         mainEntity: { "@id": `${pageUrl}#list` },

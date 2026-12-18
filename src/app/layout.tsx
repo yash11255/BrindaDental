@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     default: "Dentist in Ambala Cantt | Dr. Bindra Dental Care Centre",
     template: "%s | Dr. Bindra Dental Care Centre",
   },
-  description: `Dental implants, smile designing, root canal, pediatric dentistry & facial aesthetics in Ambala Cantt by Dr. Himanshu Bindra (BDS) and Dr. Sukhmani Bindra (BDS). Rated ${site.rating}★ from ${site.reviewCount} Google reviews. Serving patients since ${site.since}.`,
+  description: `Dental implants, clear aligners, CBCT 3D scans, pediatric dentistry & facial aesthetics in Ambala Cantt by Dr. Himanshu Bindra (BDS, MS Dental Implantology) and Dr. Sukhmani Bindra (BDS). Rated ${site.rating}★ from ${site.reviewCount} Google reviews. Serving patients since ${site.since}.`,
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },

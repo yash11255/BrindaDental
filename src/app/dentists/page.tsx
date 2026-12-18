@@ -8,7 +8,7 @@ import Icon, { InstagramIcon } from "@/components/Icon";
 export const metadata: Metadata = {
   title: "Our Doctors — Dentists & Cosmetologist in Ambala Cantt",
   description:
-    "Meet Dr. Himanshu Bindra (BDS, Consultant Implantologist, Cosmetic & Aesthetic Dentist, Reg. No. HN007300) and Dr. Sukhmani Bindra (BDS, Consultant Pediatric Dentist and Cosmetologist, Reg. No. HN010057) at Dr. Bindra Dental Care Centre, Ambala Cantt.",
+    "Meet Dr. Himanshu Bindra (BDS, MS Dental Implantology, Consultant Implantologist, Cosmetic & Aesthetic Dentist, Reg. No. HN007300) and Dr. Sukhmani Bindra (BDS, Consultant Pediatric Dentist and Cosmetologist, Reg. No. HN010057) at Dr. Bindra Dental Care Centre, Ambala Cantt.",
   alternates: { canonical: "/dentists" },
 };
 

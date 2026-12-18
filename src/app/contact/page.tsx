@@ -39,7 +39,7 @@ export default function Contact() {
                   <InstagramIcon size={15} className="shrink-0" />
                   <span>@{instagram.handle}</span>
                 </a>
-                <span className="block text-xs text-gray-600">Dental &amp; Implants · Dr. Himanshu Bindra (BDS)</span>
+                <span className="block text-xs text-gray-600">Dental Implants, Aligners &amp; CBCT · Dr. Himanshu Bindra (BDS, MS Dental Implantology)</span>
               </li>
               <li>
                 <a href={cosmetologyInstagram.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-medium text-forest hover:underline">

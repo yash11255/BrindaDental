@@ -16,6 +16,8 @@ function reply(input: string): Msg {
 
   const keywords: Record<string, string[]> = {
     "dental-implants": ["implant", "missing tooth", "missing teeth"],
+    "clear-aligners": ["aligner", "invisalign", "braces", "crooked", "straighten"],
+    "cbct-3d-scan": ["cbct", "3d scan", "cone beam", "ct scan", "x-ray", "xray"],
     "smile-designing": ["smile design", "smile makeover", "veneer"],
     "root-canal-treatment": ["root canal", "rct"],
     "teeth-whitening": ["whiten", "yellow teeth", "stain"],

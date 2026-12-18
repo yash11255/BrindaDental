@@ -22,7 +22,7 @@ export default function Footer() {
       <div className="container-x grid gap-12 py-16 md:grid-cols-12">
         <div className="md:col-span-5">
           <Link href="/" aria-label={`${site.name} — home`}><Logo light /></Link>
-          <p className="mt-5 max-w-sm">Dental care, implants, smile design and cosmetology in Sadar Bazar, Ambala Cantt — since {site.since}.</p>
+          <p className="mt-5 max-w-sm">Dental implants, clear aligners, CBCT 3D scans, family dentistry and cosmetology in Sadar Bazar, Ambala Cantt — since {site.since}.</p>
           <address className="mt-8 not-italic leading-relaxed">{fullAddress}</address>
           <a href={mapsLink} target="_blank" rel="noopener" className="mt-2 inline-block text-white underline decoration-white/30 underline-offset-4 hover:decoration-white">Directions</a>
         </div>

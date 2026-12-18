@@ -4,7 +4,7 @@ import { useState } from "react";
 import { services } from "@/lib/site";
 import { ServiceCard } from "@/components/ui";
 
-const filters = ["All", "Implants", "Cosmetic", "General", "Aesthetics"] as const;
+const filters = ["All", "Implants", "Diagnostics", "Cosmetic", "General", "Aesthetics"] as const;
 
 export default function ServiceFilter() {
   const [f, setF] = useState<(typeof filters)[number]>("All");

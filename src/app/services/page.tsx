@@ -7,7 +7,7 @@ import CareByIntent from "@/components/sections/CareByIntent";
 
 export const metadata: Metadata = {
   title: "Dental Services in Ambala Cantt",
-  description: "Dental implants, smile designing, root canal, teeth whitening and facial aesthetics at Dr. Bindra Dental Care Centre, Ambala Cantt.",
+  description: "Dental implants, clear aligners, CBCT 3D dental scans, smile designing, root canal, teeth whitening and facial aesthetics at Dr. Bindra Dental Care Centre, Ambala Cantt.",
   alternates: { canonical: "/services" },
 };
 

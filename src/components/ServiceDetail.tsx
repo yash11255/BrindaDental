@@ -48,7 +48,13 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
               {dark ? <span>Cosmetology</span> : <><Link href="/services" className="hover:underline">Treatments</Link><span aria-hidden> / </span><span className="text-ink">{s.name}</span></>}
             </nav>
             <p className={`mt-6 text-[12px] font-medium uppercase tracking-[0.16em] ${dark ? "text-[#e7b8a0]" : "text-clay"}`}>
-              {dark ? "Centre for Facial Aesthetics & Lasers · Dr. Sukhmani Bindra" : `${s.category === "Implants" ? "Dr. Bindra Institute for Dental Implants" : s.category + " dentistry"}`}
+              {dark
+                ? "Centre for Facial Aesthetics & Lasers · Dr. Sukhmani Bindra"
+                : s.category === "Implants"
+                  ? "Dr. Bindra Institute for Dental Implants"
+                  : s.category === "Diagnostics"
+                    ? "3D Dental Imaging & CBCT Diagnostics"
+                    : `${s.category} dentistry`}
             </p>
             <h1 className={`mt-3 font-serif text-[2.4rem] leading-[1.06] tracking-[-0.02em] md:text-[3.6rem] ${dark ? "text-paper" : "text-ink"}`}>
               {dark ? "Cosmetology & Laser Treatments" : s.name}
@@ -254,8 +260,8 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
         </section>
       )}
 
-      {/* ── IMPLANTS: 3D digital scanning & lab models showcase ── */}
-      {s.slug === "dental-implants" && (
+      {/* ── IMPLANTS & CBCT: 3D digital scanning & lab models showcase ── */}
+      {(s.slug === "dental-implants" || s.slug === "cbct-3d-scan") && (
         <section className="section border-t border-line bg-white">
           <div className="container-x">
             <div data-reveal className="max-w-2xl">

@@ -54,6 +54,7 @@ export type DentistProfile = {
   familyName: string;
   qualifications: string;
   qualificationFull: string;
+  degrees?: string[];
   role: string;
   roles: string[];
   registrationNumber: string;
@@ -73,36 +74,31 @@ export const dentists: DentistProfile[] = [
     name: "Dr. Himanshu Bindra",
     givenName: "Himanshu",
     familyName: "Bindra",
-    qualifications: "BDS",
-    qualificationFull: "Bachelor of Dental Surgery (BDS)",
+    qualifications: "BDS, MS (Dental Implantology)",
+    qualificationFull: "Bachelor of Dental Surgery (BDS), MS in Dental Implantology",
+    degrees: ["Bachelor of Dental Surgery (BDS)", "Master of Science (MS) in Dental Implantology"],
     role: "Consultant Implantologist · Cosmetic & Aesthetic Dentist",
     roles: ["Consultant Implantologist", "Cosmetic & Aesthetic Dentist"],
     registrationNumber: "HN007300",
     registrationCouncil: "Haryana State Dental Council",
     photo: "/images/clinic/dr-bindra-portrait.jpg",
-    bio: "Founder of Dr. Bindra Dental Care Centre and the Dr. Bindra Institute for Dental Implants & Smile Designing. As a Consultant Implantologist and Cosmetic & Aesthetic Dentist, Dr. Himanshu Bindra personally plans and oversees implantology, smile designing, restorative, and aesthetic dental care from consultation through aftercare.",
-    summary: "Consultant Implantologist & Cosmetic and Aesthetic Dentist personally overseeing implant, smile design, and restorative dental treatment plans.",
-    focus: ["Dental implants", "Cosmetic & aesthetic dentistry", "Smile designing", "Root canal treatment", "Clear aligners"],
+    bio: "Founder of Dr. Bindra Dental Care Centre and the Dr. Bindra Institute for Dental Implants & Smile Designing. Holding a BDS and MS in Dental Implantology, Dr. Himanshu Bindra specializes in Dental Implants, Clear Aligners, and 3D CBCT Diagnostic Imaging — personally planning and overseeing every implant and digital alignment case from 3D scan through final restoration.",
+    summary: "BDS, MS (Dental Implantology) — Consultant Implantologist specializing in Dental Implants, Clear Aligners, and 3D CBCT diagnostics.",
+    focus: ["Dental implants", "Clear aligners", "CBCT 3D dental imaging"],
     knowsAbout: [
       "Dental Implants",
-      "Implantology",
-      "Cosmetic Dentistry",
-      "Aesthetic Dentistry",
-      "Smile Designing",
-      "Teeth Whitening",
+      "Dental Implantology",
       "Clear Aligners",
-      "Root Canal Treatment",
-      "Restorative Dentistry",
-      "Preventive Dental Care",
+      "CBCT (Cone Beam Computed Tomography)",
+      "3D Dental Imaging & Digital Planning",
+      "Full-Arch Implant Rehabilitation",
+      "Guided Implant Surgery",
+      "Cosmetic & Aesthetic Dentistry",
     ],
     serviceSlugs: [
       "dental-implants",
-      "smile-designing",
-      "root-canal-treatment",
-      "teeth-whitening",
       "clear-aligners",
-      "checkup-and-cleaning",
-      "emergency-dental-care",
+      "cbct-3d-scan",
     ],
     instagram: {
       handle: "implantologist_drbindra",
@@ -116,6 +112,7 @@ export const dentists: DentistProfile[] = [
     familyName: "Bindra",
     qualifications: "BDS",
     qualificationFull: "Bachelor of Dental Surgery (BDS)",
+    degrees: ["Bachelor of Dental Surgery (BDS)"],
     role: "Consultant Pediatric Dentist and Cosmetologist",
     roles: ["Consultant Pediatric Dentist", "Cosmetologist"],
     registrationNumber: "HN010057",
@@ -182,7 +179,7 @@ export const careGroups: CareGroup[] = [
     items: [
       { name: "Smile designing", slug: "smile-designing", duration: "60 min consult", visits: "2–4 visits", from: null, note: "A plan built around your face, previewed with you before anything is changed." },
       { name: "Teeth whitening", slug: "teeth-whitening", duration: "60–75 min", visits: "1 visit", from: null, note: "In-clinic, with your gums protected throughout." },
-      { name: "Clear aligners", slug: "clear-aligners", duration: "45 min consult", visits: "Every 6–8 weeks", from: null, note: "Removable trays for mild to moderate crowding." },
+      { name: "Clear aligners", slug: "clear-aligners", duration: "45 min consult", visits: "Every 6–8 weeks", from: null, note: "Custom removable trays planned digitally by Dr. Himanshu Bindra." },
       { name: "Facial aesthetics & lasers", slug: "facial-aesthetics", duration: "30–60 min", visits: "Varies", from: null, note: "Skin and laser care by Dr. Sukhmani Bindra, in the wing next door." },
     ],
   },
@@ -194,7 +191,8 @@ export const careGroups: CareGroup[] = [
     items: [
       { name: "Same-day pain relief", slug: "emergency-dental-care", duration: "30–45 min", visits: "1 visit", from: null, note: "Call before noon and we'll aim to see you the same day." },
       { name: "Root canal treatment", slug: "root-canal-treatment", duration: "60–90 min", visits: "1–2 visits", from: null, note: "Under local anaesthesia; most patients compare it to a long filling." },
-      { name: "Dental implants", slug: "dental-implants", duration: "60 min consult", visits: "3–4 over ~3 months", from: null, note: "Planned from X-rays and a 3D scan, placed by Dr. Bindra." },
+      { name: "Dental implants", slug: "dental-implants", duration: "60 min consult", visits: "3–4 over ~3 months", from: null, note: "Planned with 3D CBCT imaging and placed by Dr. Himanshu Bindra (BDS, MS Dental Implantology)." },
+      { name: "CBCT 3D dental scan", slug: "cbct-3d-scan", duration: "15–20 min", visits: "1 visit", from: null, note: "Low-dose 3D Cone Beam CT imaging evaluated by Dr. Himanshu Bindra for implants & aligners." },
     ],
   },
 ];

@@ -42,12 +42,12 @@ export function DoctorIntro() {
           <p className="num mt-0.5 text-[13px] text-muted">Reg. No. {d.registrationNumber} ({d.registrationCouncil})</p>
           <div className="mt-5 h-px w-24 bg-gold/60" />
           <p className="mt-5 text-[17px] leading-relaxed text-ink-soft">
-            Dr. Himanshu Bindra founded the clinic in {site.since} as a Centre for Dental Excellence in Sadar Bazar, Ambala Cantt, and later
-            set up the Dr. Bindra Institute for Dental Implants &amp; Smile Designing. He personally plans every implant and smile-design case,
-            from the first consultation to the final crown — and is known among patients for explaining every option clearly before treatment.
+            Dr. Himanshu Bindra (BDS, MS Dental Implantology) founded the clinic in {site.since} as a Centre for Dental Excellence in Sadar Bazar, Ambala Cantt, and later
+            set up the Dr. Bindra Institute for Dental Implants &amp; Smile Designing. He personally leads Dental Implants, Clear Aligners, and 3D CBCT Diagnostic Planning —
+            guiding every case from 3D scan through final restoration with clear, honest explanations.
           </p>
           <ul className="mt-6 grid gap-3 sm:grid-cols-2">
-            {["Consultant Implantologist", "Cosmetic & Aesthetic Dentist", `Reg. No. ${d.registrationNumber} · Since ${site.since}`, `${site.rating}★ from ${site.reviewCount}+ Google reviews`].map((t) => (
+            {["BDS, MS (Dental Implantology)", "Dental Implants, Aligners & CBCT", `Reg. No. ${d.registrationNumber} · Since ${site.since}`, `${site.rating}★ from ${site.reviewCount}+ Google reviews`].map((t) => (
               <li key={t} className="flex items-center gap-3 text-[15px] font-medium text-ink">
                 <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-forest text-white"><Icon name="check" size={14} /></span>{t}
               </li>
@@ -66,7 +66,7 @@ export function DoctorIntro() {
 /* ── Three promises ── */
 export function Promises() {
   const items = [
-    { icon: "award", title: "Treatment by Specialists", text: "Implants & cosmetic dentistry by Dr. Himanshu Bindra; pediatric dentistry & cosmetology by Dr. Sukhmani Bindra." },
+    { icon: "award", title: "Treatment by Specialists", text: "Dental implants, clear aligners & CBCT by Dr. Himanshu Bindra; pediatric dentistry & cosmetology by Dr. Sukhmani Bindra." },
     { icon: "heart", title: "Painless Treatment", text: "Gentle technique, proper anaesthesia and a team that stops the moment you need a break." },
     { icon: "sparkle", title: "Modern Technology", text: "Newly designed treatment suites, a dedicated implant room and a separate cosmetology wing." },
   ];

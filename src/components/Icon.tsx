@@ -6,6 +6,7 @@ const paths: Record<string, string> = {
   shield: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Zm-3.5 9 2.5 2.5L16 9.5",
   kid: "M12 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 10a7 7 0 0 1 14 0M10 7h.01M14 7h.01M10.5 9a2 2 0 0 0 3 0",
   aligner: "M4 9c0-2 1.5-3 3-3h10c1.5 0 3 1 3 3v2c0 4-3.5 7-8 7s-8-3-8-7V9Zm4 0v3m4-3v4m4-4v3",
+  scan: "M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3M7 12h10M12 8v8",
   bolt: "M13 2 4 14h7l-1 8 9-12h-7l1-8Z",
   plus: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm0 5v8m-4-4h8",
   search: "M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4",
@@ -43,12 +44,13 @@ export function InstagramIcon({ size = 18, className = "" }: { size?: number; cl
 /** Icon used for each treatment slug. */
 export const serviceIcon: Record<string, string> = {
   "dental-implants": "implant",
+  "clear-aligners": "aligner",
+  "cbct-3d-scan": "scan",
   "smile-designing": "sparkle",
   "root-canal-treatment": "shield",
   "teeth-whitening": "sparkle",
   "checkup-and-cleaning": "search",
   "kids-dentistry": "kid",
-  "clear-aligners": "aligner",
   "emergency-dental-care": "bolt",
   "facial-aesthetics": "face",
 };

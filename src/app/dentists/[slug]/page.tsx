@@ -99,7 +99,7 @@ export default async function DentistProfilePage({ params }: Props) {
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Qualification</dt>
                   <dd className="mt-1 font-semibold text-ink">{d.qualifications}</dd>
-                  <dd className="text-xs text-muted">Bachelor of Dental Surgery</dd>
+                  <dd className="text-xs text-muted">{d.qualificationFull}</dd>
                 </div>
                 <div>
                   <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Registration No.</dt>
@@ -156,7 +156,7 @@ export default async function DentistProfilePage({ params }: Props) {
         <section className="section bg-white">
           <div className="container-x">
             <p className="eyebrow">Clinical expertise</p>
-            <h2 className="h2 mt-2">Treatments overseen by {d.name}</h2>
+            <h2 className="h2 mt-2">Treatments provided by {d.name}</h2>
             <ul className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
               {doctorServices.map((s) => (
                 <li key={s.slug}>

@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import { notFound, permanentRedirect } from "next/navigation";
-import { getService, images, services } from "@/lib/site";
+import { getService, services } from "@/lib/site";
 import ServiceDetail from "@/components/ServiceDetail";
+import {
+  getAllTreatmentMedia,
+  getTreatmentMedia,
+  resolveTreatmentHeroImage,
+} from "@/sanity/treatmentMedia";
+
+export const revalidate = 60;
 
 // Cosmetology has its own top-level page at /cosmetology.
 export function generateStaticParams() {
@@ -11,11 +18,13 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const s = getService((await params).slug);
   if (!s) return {};
+  const media = await getTreatmentMedia(s.slug);
+  const hero = resolveTreatmentHeroImage(s, media);
   return {
     title: `${s.name} in Ambala Cantt`,
     description: `${s.tagline} ${s.intro.slice(0, 110)}…`,
     alternates: { canonical: `/services/${s.slug}` },
-    openGraph: { images: [images[s.image].src] },
+    ...(hero?.src ? { openGraph: { images: [hero.src] } } : {}),
   };
 }
 
@@ -24,5 +33,6 @@ export default async function ServicePage({ params }: { params: Promise<{ slug: 
   if (slug === "facial-aesthetics") permanentRedirect("/cosmetology");
   const s = getService(slug);
   if (!s) notFound();
-  return <ServiceDetail s={s} />;
+  const allMedia = await getAllTreatmentMedia();
+  return <ServiceDetail s={s} media={allMedia[s.slug] ?? null} allMedia={allMedia} />;
 }

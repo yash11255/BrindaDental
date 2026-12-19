@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
 import { Karla, Montserrat } from "next/font/google";
 import "./globals.css";
-import Header from "@/components/Header";
-import Footer from "@/components/Footer";
-import MobileBookBar from "@/components/MobileBookBar";
-import ChatAssistant from "@/components/ChatAssistant";
-import Reveal from "@/components/Reveal";
+import SiteChrome from "@/components/SiteChrome";
 import { site } from "@/lib/site";
 import { buildSiteGraphSchema } from "@/lib/schema";
 
@@ -45,13 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html lang="en" className={`${inter.variable} ${display.variable}`} suppressHydrationWarning>
       <body className="font-sans antialiased" suppressHydrationWarning>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
-        <Header />
-        <main id="main" className="pb-20 lg:pb-0">{children}</main>
-        <Footer />
-        <MobileBookBar />
-        <ChatAssistant />
-        <Reveal />
+        <SiteChrome>{children}</SiteChrome>
       </body>
     </html>
   );

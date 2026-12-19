@@ -90,27 +90,37 @@ export function Promises() {
 }
 
 /* ── Signature treatments: photo cards with overlapping icon disc ── */
-export function SignatureTreatments() {
+export function SignatureTreatments({
+  heroOverrides = {},
+}: {
+  heroOverrides?: Record<string, { src: string; alt: string } | null>;
+}) {
   return (
     <section className="section bg-blush">
       <div className="container-x">
         <Title eyebrow="What we do" title="Discover our *signature* treatments" text="Advanced dental and aesthetic treatments under one roof — designed to restore, enhance and protect your smile." />
         <ul data-reveal-stagger className="mt-12 grid gap-5 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {services.map((s, i) => (
+          {services.map((s, i) => {
+            const cardImg = s.slug in heroOverrides ? heroOverrides[s.slug] : images[s.image];
+            return (
             <li key={s.slug}>
               <Link href={serviceHref(s.slug)} className="group flex h-full flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_14px_40px_-22px_rgba(123,30,58,.45)] ring-1 ring-forest/5 transition duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-28px_rgba(123,30,58,.6)]">
-                <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image src={images[s.image].src} alt={images[s.image].alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
-                    className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
-                  <span className="num absolute left-4 top-4 rounded-full bg-wine-dark/80 px-2.5 py-1 text-[12px] font-semibold text-white">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest backdrop-blur">
-                    {s.category === "Aesthetics" ? "Cosmetology" : s.category}
-                  </span>
-                </div>
-                <div className="relative flex flex-1 flex-col px-6 pb-6 pt-9">
-                  <span className="absolute -top-7 left-6 grid h-14 w-14 place-items-center rounded-full border-4 border-white bg-forest text-white shadow-lg transition-colors duration-300 group-hover:bg-gold">
-                    <Icon name={serviceIcon[s.slug]} size={24} />
-                  </span>
+                {cardImg && (
+                  <div className="relative aspect-[16/10] overflow-hidden">
+                    <Image src={cardImg.src} alt={cardImg.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                      className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-110" />
+                    <span className="num absolute left-4 top-4 rounded-full bg-wine-dark/80 px-2.5 py-1 text-[12px] font-semibold text-white">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="absolute right-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-forest backdrop-blur">
+                      {s.category === "Aesthetics" ? "Cosmetology" : s.category}
+                    </span>
+                  </div>
+                )}
+                <div className={`relative flex flex-1 flex-col px-6 pb-6 ${cardImg ? "pt-9" : "pt-6"}`}>
+                  {cardImg && (
+                    <span className="absolute -top-7 left-6 grid h-14 w-14 place-items-center rounded-full border-4 border-white bg-forest text-white shadow-lg transition-colors duration-300 group-hover:bg-gold">
+                      <Icon name={serviceIcon[s.slug]} size={24} />
+                    </span>
+                  )}
                   <h3 className="font-serif text-[1.2rem] font-semibold leading-snug text-forest">{s.name}</h3>
                   <p className="mt-2 flex-1 text-[15.5px] leading-relaxed text-muted">{s.tagline}</p>
                   <div className="num mt-5 flex flex-wrap gap-2 text-[12.5px]">
@@ -127,7 +137,8 @@ export function SignatureTreatments() {
                 </div>
               </Link>
             </li>
-          ))}
+            );
+          })}
         </ul>
         <div className="mt-12 flex flex-wrap justify-center gap-3">
           <Link href="/book-appointment" className="btn-primary sheen">Book an appointment</Link>

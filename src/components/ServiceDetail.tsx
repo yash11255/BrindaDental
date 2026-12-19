@@ -6,16 +6,33 @@ import { Faq, Photo } from "@/components/ui";
 import EnquiryForm, { WhatsAppIcon } from "@/components/EnquiryForm";
 import Icon from "@/components/Icon";
 import VideoFrame from "@/components/VideoFrame";
+import TreatmentGallerySection from "@/components/TreatmentGallerySection";
+import {
+  resolveTreatmentHeroImage,
+  type TreatmentMediaRecord,
+} from "@/sanity/treatmentMedia";
 
 /** Full internal page for one treatment. `aesthetics` switches to the darker cosmetology identity. */
-export default function ServiceDetail({ s, aesthetics = false }: { s: Service; aesthetics?: boolean }) {
-  const img = images[s.image];
+export default function ServiceDetail({
+  s,
+  aesthetics = false,
+  media = null,
+  allMedia = {},
+}: {
+  s: Service;
+  aesthetics?: boolean;
+  media?: TreatmentMediaRecord | null;
+  allMedia?: Record<string, TreatmentMediaRecord>;
+}) {
+  const heroImg = resolveTreatmentHeroImage(s, media);
+  const galleryPhotos = media?.gallery ?? [];
   const doctor = dentists.find((d) => s.performedBy.startsWith(d.name));
   // Same-category treatments first, then fill up to three with the rest.
   const others = services.filter((x) => x.slug !== s.slug);
   const related = [...others.filter((x) => x.category === s.category), ...others.filter((x) => x.category !== s.category)].slice(0, 3);
   const sections = [
     ["overview", "Overview"],
+    ...(galleryPhotos.length ? [["gallery", "Photos"]] : []),
     ...(s.subTreatments ? [["treatments", "Treatments"]] : []),
     ["process", "Process"],
     ...(s.comparison ? [["compare", "Compare"]] : []),
@@ -34,14 +51,14 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
 
       {/* ── HERO ─ 7:5 ── */}
       <section className={`relative overflow-hidden ${dark ? "bg-ink text-paper/80" : "bg-blush"}`}>
-        {dark && (
+        {dark && heroImg && (
           <div aria-hidden className="absolute inset-0 opacity-40">
-            <Image src={img.src} alt="" fill sizes="100vw" className="object-cover blur-2xl" />
+            <Image src={heroImg.src} alt="" fill sizes="100vw" className="object-cover blur-2xl" />
             <div className="absolute inset-0 bg-ink/70" />
           </div>
         )}
         <div className="container-x relative grid gap-10 pb-12 pt-8 md:grid-cols-12 md:gap-8 md:pb-16 md:pt-10">
-          <div className="hero-rise flex flex-col justify-center md:col-span-7 md:pr-8">
+          <div className={`hero-rise flex flex-col justify-center ${heroImg ? "md:col-span-7 md:pr-8" : "md:col-span-10"}`}>
             <nav aria-label="Breadcrumb" className={`text-sm ${dark ? "text-paper/55" : "text-muted"}`}>
               <Link href="/" className="hover:underline">Home</Link>
               <span aria-hidden> / </span>
@@ -77,28 +94,30 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
               ))}
             </dl>
           </div>
-          <div className="relative motion-safe:animate-[rise_1s_var(--ease-calm)_both] md:col-span-5">
-            <Photo src={img.src} label={img.alt} priority className="kenburns aspect-[4/5] w-full" sizes="(min-width: 768px) 42vw, 100vw" />
-            <div className="absolute -bottom-5 left-4 right-10 flex items-center gap-3 rounded-2xl border border-line bg-paper p-4 text-ink shadow-[0_12px_30px_-14px_rgba(28,35,33,0.35)] sm:-left-6 sm:right-auto">
-              {doctor?.photo ? (
-                <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full"><Image src={doctor.photo} alt="" fill sizes="44px" className="object-cover" /></span>
-              ) : (
-                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-forest font-serif text-lg text-paper">
-                  {s.performedBy.replace(/^Dr\.?\s*/, "").split(" ").map((w) => w[0]).slice(0, 2).join("")}
-                </span>
-              )}
-              <span>
-                <span className="block text-xs text-muted">Performed by</span>
-                {doctor ? (
-                  <Link href={dentistHref(doctor.slug)} className="block text-[15px] font-medium hover:text-forest hover:underline">
-                    {s.performedBy}, {doctor.qualifications}
-                  </Link>
+          {heroImg ? (
+            <div className="relative motion-safe:animate-[rise_1s_var(--ease-calm)_both] md:col-span-5">
+              <Photo src={heroImg.src} label={heroImg.alt} priority className="kenburns aspect-[4/5] w-full" sizes="(min-width: 768px) 42vw, 100vw" />
+              <div className="absolute -bottom-5 left-4 right-10 flex items-center gap-3 rounded-2xl border border-line bg-paper p-4 text-ink shadow-[0_12px_30px_-14px_rgba(28,35,33,0.35)] sm:-left-6 sm:right-auto">
+                {doctor?.photo ? (
+                  <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-full"><Image src={doctor.photo} alt="" fill sizes="44px" className="object-cover" /></span>
                 ) : (
-                  <span className="block text-[15px] font-medium">{s.performedBy}</span>
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-forest font-serif text-lg text-paper">
+                    {s.performedBy.replace(/^Dr\.?\s*/, "").split(" ").map((w) => w[0]).slice(0, 2).join("")}
+                  </span>
                 )}
-              </span>
+                <span>
+                  <span className="block text-xs text-muted">Performed by</span>
+                  {doctor ? (
+                    <Link href={dentistHref(doctor.slug)} className="block text-[15px] font-medium hover:text-forest hover:underline">
+                      {s.performedBy}, {doctor.qualifications}
+                    </Link>
+                  ) : (
+                    <span className="block text-[15px] font-medium">{s.performedBy}</span>
+                  )}
+                </span>
+              </div>
             </div>
-          </div>
+          ) : null}
         </div>
       </section>
 
@@ -260,6 +279,9 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
         </section>
       )}
 
+      {/* ── UPLOADED TREATMENT GALLERY ── */}
+      <TreatmentGallerySection treatmentName={s.name} photos={galleryPhotos} />
+
       {/* ── IMPLANTS & CBCT: 3D digital scanning & lab models showcase ── */}
       {(s.slug === "dental-implants" || s.slug === "cbct-3d-scan") && (
         <section className="section border-t border-line bg-white">
@@ -396,17 +418,22 @@ export default function ServiceDetail({ s, aesthetics = false }: { s: Service; a
             <Link href="/services" className="link text-[15px]">All treatments</Link>
           </div>
           <ul data-reveal-stagger className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {related.map((r) => (
-              <li key={r.slug}>
-                <Link href={serviceHref(r.slug)} className="lift group block overflow-hidden rounded-[20px] bg-white ring-1 ring-line">
-                  <Photo src={images[r.image].src} label={images[r.image].alt} className="aspect-[16/10] rounded-none" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
-                  <div className="p-5">
-                    <h3 className="font-serif text-xl text-ink group-hover:text-forest">{r.name}</h3>
-                    <p className="mt-1 text-sm text-muted">{r.short}</p>
-                  </div>
-                </Link>
-              </li>
-            ))}
+            {related.map((r) => {
+              const relImg = resolveTreatmentHeroImage(r, allMedia[r.slug] ?? null);
+              return (
+                <li key={r.slug}>
+                  <Link href={serviceHref(r.slug)} className="lift group block overflow-hidden rounded-[20px] bg-white ring-1 ring-line">
+                    {relImg && (
+                      <Photo src={relImg.src} label={relImg.alt} className="aspect-[16/10] rounded-none" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+                    )}
+                    <div className="p-5">
+                      <h3 className="font-serif text-xl text-ink group-hover:text-forest">{r.name}</h3>
+                      <p className="mt-1 text-sm text-muted">{r.short}</p>
+                    </div>
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

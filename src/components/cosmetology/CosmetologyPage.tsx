@@ -8,13 +8,20 @@ import VideoFrame from "@/components/VideoFrame";
 import { Faq } from "@/components/ui";
 import EnquiryForm, { WhatsAppIcon } from "@/components/EnquiryForm";
 import { Title } from "@/components/home/Luxe";
+import TreatmentGallerySection from "@/components/TreatmentGallerySection";
+import {
+  resolveSubTreatmentImage,
+  resolveTreatmentHeroImage,
+  type TreatmentMediaRecord,
+} from "@/sanity/treatmentMedia";
 
 const ICONS = ["sparkle", "face", "heart", "shield", "star", "award"];
 
-export default function CosmetologyPage() {
+export default function CosmetologyPage({ media = null }: { media?: TreatmentMediaRecord | null }) {
   const s = getService("facial-aesthetics")!;
   const doctor = dentists[1];
   const subs = s.subTreatments ?? [];
+  const heroImg = resolveTreatmentHeroImage(s, media);
   const schema = buildServicePageSchema(s, "/cosmetology");
 
   return (
@@ -54,9 +61,15 @@ export default function CosmetologyPage() {
 
           <div className="lg:col-span-6">
             <div className="relative pb-10 sm:pb-8">
-              <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] shadow-[0_30px_70px_-35px_rgba(61,15,31,.55)] motion-safe:animate-[fade-up_1s_.2s_both]">
-                <Image src={images.facial.src} alt={images.facial.alt} fill priority sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
-              </div>
+              {heroImg ? (
+                <div className="relative aspect-[5/4] overflow-hidden rounded-[28px] shadow-[0_30px_70px_-35px_rgba(61,15,31,.55)] motion-safe:animate-[fade-up_1s_.2s_both]">
+                  <Image src={heroImg.src} alt={heroImg.alt} fill priority sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
+                </div>
+              ) : (
+                <div className="flex aspect-[5/4] items-center justify-center rounded-[28px] border border-line bg-white/60 p-8 text-center">
+                  <p className="font-serif text-xl text-forest">Centre for Facial Aesthetics &amp; Lasers</p>
+                </div>
+              )}
               {/* doctor card — bottom-left */}
               <Link href={dentistHref(doctor.slug)} className="absolute bottom-0 left-4 flex items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-[0_20px_50px_-20px_rgba(61,15,31,.5)] transition hover:ring-2 hover:ring-gold/60 motion-safe:animate-[fade-up_1s_.6s_both] sm:-left-6">
                 <span className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-gold/60">
@@ -94,32 +107,40 @@ export default function CosmetologyPage() {
         <div className="container-x">
           <Title eyebrow="Treatment menu" title="Treatments for every *skin* concern" text="Each plan starts with a consultation — your skin type, history and goals — before anything is booked." />
           <ul data-reveal-stagger className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {subs.map((t, i) => (
-              <li key={t.name} className="group flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_14px_40px_-22px_rgba(123,30,58,.45)] transition duration-500 hover:-translate-y-1.5">
-                {t.image && (
-                  <div className="relative aspect-[16/11] overflow-hidden">
-                    <Image src={t.image} alt={t.name} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-110" style={{ objectPosition: "50% 30%" }} />
+            {subs.map((t, i) => {
+              const subImg = resolveSubTreatmentImage(t, media);
+              return (
+                <li key={t.name} className="group flex flex-col overflow-hidden rounded-[22px] bg-white shadow-[0_14px_40px_-22px_rgba(123,30,58,.45)] transition duration-500 hover:-translate-y-1.5">
+                  {subImg && (
+                    <div className="relative aspect-[16/11] overflow-hidden">
+                      <Image src={subImg} alt={t.name} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-cover transition-transform duration-[1.2s] group-hover:scale-110" style={{ objectPosition: "50% 30%" }} />
+                    </div>
+                  )}
+                  <div className={`relative flex flex-1 flex-col px-6 pb-6 ${subImg ? "pt-9" : "pt-6"}`}>
+                    {subImg && (
+                      <span className="absolute -top-7 left-6 grid h-14 w-14 place-items-center rounded-full border-4 border-white bg-forest text-white shadow-lg transition-colors group-hover:bg-gold">
+                        <Icon name={ICONS[i % ICONS.length]} size={24} />
+                      </span>
+                    )}
+                    <h3 className="font-serif text-[1.2rem] font-semibold text-forest">{t.name}</h3>
+                    <p className="mt-2 flex-1 text-[15.5px] leading-relaxed text-muted">{t.text}</p>
+                    {t.duration && <p className="num mt-4 inline-flex w-fit rounded-full bg-blush px-3 py-1 text-[12.5px] text-ink-soft">{t.duration}</p>}
+                    <a href={whatsappLink(`Hello, I'd like to book a consultation for ${t.name}.`)} target="_blank" rel="noopener"
+                      className="mt-5 flex items-center justify-between border-t border-line pt-4 text-[15px] font-semibold text-forest">
+                      <span className="link-draw">Enquire on WhatsApp</span>
+                      <span className="grid h-9 w-9 place-items-center rounded-full border border-forest/20 transition group-hover:bg-forest group-hover:text-white"><Icon name="arrow" size={16} /></span>
+                    </a>
                   </div>
-                )}
-                <div className="relative flex flex-1 flex-col px-6 pb-6 pt-9">
-                  <span className="absolute -top-7 left-6 grid h-14 w-14 place-items-center rounded-full border-4 border-white bg-forest text-white shadow-lg transition-colors group-hover:bg-gold">
-                    <Icon name={ICONS[i % ICONS.length]} size={24} />
-                  </span>
-                  <h3 className="font-serif text-[1.2rem] font-semibold text-forest">{t.name}</h3>
-                  <p className="mt-2 flex-1 text-[15.5px] leading-relaxed text-muted">{t.text}</p>
-                  {t.duration && <p className="num mt-4 inline-flex w-fit rounded-full bg-blush px-3 py-1 text-[12.5px] text-ink-soft">{t.duration}</p>}
-                  <a href={whatsappLink(`Hello, I'd like to book a consultation for ${t.name}.`)} target="_blank" rel="noopener"
-                    className="mt-5 flex items-center justify-between border-t border-line pt-4 text-[15px] font-semibold text-forest">
-                    <span className="link-draw">Enquire on WhatsApp</span>
-                    <span className="grid h-9 w-9 place-items-center rounded-full border border-forest/20 transition group-hover:bg-forest group-hover:text-white"><Icon name="arrow" size={16} /></span>
-                  </a>
-                </div>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
           <p className="mt-8 text-center text-[13px] text-muted">Exact treatments, devices and session counts are confirmed at your consultation.</p>
         </div>
       </section>
+
+      {/* ── Uploaded Cosmetology Gallery ── */}
+      <TreatmentGallerySection treatmentName="Cosmetology & Laser Treatments" photos={media?.gallery ?? []} />
 
       {/* ── Videos ── */}
       <section className="section bg-white">

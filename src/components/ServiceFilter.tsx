@@ -6,7 +6,11 @@ import { ServiceCard } from "@/components/ui";
 
 const filters = ["All", "Implants", "Diagnostics", "Cosmetic", "General", "Aesthetics"] as const;
 
-export default function ServiceFilter() {
+export default function ServiceFilter({
+  heroOverrides = {},
+}: {
+  heroOverrides?: Record<string, { src: string; alt: string } | null>;
+}) {
   const [f, setF] = useState<(typeof filters)[number]>("All");
   const list = f === "All" ? services : services.filter((s) => s.category === f);
   return (
@@ -20,7 +24,13 @@ export default function ServiceFilter() {
         ))}
       </div>
       <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {list.map((s) => <ServiceCard key={s.slug} s={s} />)}
+        {list.map((s) => (
+          <ServiceCard
+            key={s.slug}
+            s={s}
+            imageOverride={s.slug in heroOverrides ? heroOverrides[s.slug] : undefined}
+          />
+        ))}
       </div>
     </>
   );

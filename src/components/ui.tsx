@@ -47,10 +47,19 @@ export function RatingBadge() {
   );
 }
 
-export function ServiceCard({ s }: { s: Service }) {
+export function ServiceCard({
+  s,
+  imageOverride,
+}: {
+  s: Service;
+  imageOverride?: { src: string; alt: string } | null;
+}) {
+  const cardImg = imageOverride === undefined ? images[s.image] : imageOverride;
   return (
     <Link href={serviceHref(s.slug)} className="lift group flex flex-col overflow-hidden rounded-[20px] bg-white ring-1 ring-line">
-      <Photo src={images[s.image].src} label={images[s.image].alt} className="aspect-[16/10] rounded-none" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+      {cardImg && (
+        <Photo src={cardImg.src} label={cardImg.alt} className="aspect-[16/10] rounded-none" sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" />
+      )}
       <div className="flex flex-1 flex-col p-5">
         <h3 className="font-serif text-2xl text-ink group-hover:text-forest">{s.name}</h3>
         <p className="mt-1.5 flex-1 text-[15px]">{s.short}</p>
